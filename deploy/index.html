@@ -4,1011 +4,874 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ferrand · Aesthetic dentistry in Paris 8e</title>
-<meta name="description" content="Aesthetic dentistry by Dr. Claire Ferrand. Veneers, implants, whitening and aligners, made to look like nothing was done.">
+<meta name="description" content="Aesthetic dentistry by Dr. Claire Ferrand in Paris. Veneers, implants, whitening and aligners, made to look like nothing was done.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ferrand · Aesthetic dentistry in Paris 8e">
 <meta property="og:description" content="Veneers, implants, whitening and aligners, made to look like nothing was done. A concept project.">
 <meta property="og:url" content="https://ferrand.vercel.app/">
 <meta property="og:image" content="https://ferrand.vercel.app/images/og-cover-v3.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ferrand.vercel.app/">
 <link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/v3-hero-laugh.webp">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/v6-hero-poster.webp">
+<script>(function(){var r=matchMedia('(prefers-reduced-motion: reduce)').matches,m=matchMedia('(max-width:767px)').matches;if(r||m)document.documentElement.classList.add('st');})();</script>
 <style>
-/* ===== FERRAND v3.1 kit (Figma master 534:2) =====
-   grid 12 x fluid, gutter 32, margins 64 | type roles 208/184 160/144 96/96 64/72 32/40 24/32 16/24 14/20
-   colour system: base porcelain #EEF3F8 (page) | surface white #FFF (cards, fields, chips) | ink #0C1117 (text, buttons, the one dark scene)
-   | accent porcelain-blue #6B7D93 (italic accent word in headings only; #93A4B8 on ink) | error #B3261E (form only)
-   spacing: chapter 160, heading→content 96, heading→text 32, text→text 16, text→link 32, label→value 8,
-   label→control 16, form group 48, image→text 24 | colours: light #EEF3F8, dark #0C1117 */
-:root{
-  --light:#EEF3F8; --dark:#0C1117; --accent:#6B7D93; --accent-d:#93A4B8;
-  --m:64px; --g:32px;
-  --ch:160px; --hc:96px; --ht:32px; --tt:16px; --tl:32px; --lv:8px; --lc:16px; --fg:48px; --it:24px;
-  --ind:calc((100% - 2 * var(--m) - 11 * var(--g)) / 12 * 3 + 3 * var(--g));
-  --serif:"Instrument Serif", Georgia, serif;
-  --sans:"Instrument Sans", system-ui, sans-serif;
-}
+/* ===== FERRAND v6 kit (10.12: palette B + Newsreader) =====
+   grid: 12 columns, gutter 32, margins 64 (1440) / 48 (1024) / 24 (390)
+   type: Newsreader Light (opsz 48) for display, Jost for text
+     display 160/152 · big 128/120 · line 96/96 · h2 64/72 · quote 48/56 · title 32/40 (Newsreader) · lead 24/32 · body 20/30 · small 16/24
+   colour: light #F2F3F5 · stone #E3E5E9 · mist #9AA0AC · slate #474C57 · ink #13161D (one base + ink, no accent)
+   spacing: chapter 160 · heading→content 96 · image→title 32 · title→text 16 · text→price 32 · price→link 16 · card 32
+   phone ladder: 64 / 48 / 32 / 16
+   motion: scroll-scrubbed only (hero split → full video, founder portrait grows, treatments pinned); .st = static (phone, reduced motion) */
+:root{--light:#F2F3F5;--stone:#E3E5E9;--mist:#9AA0AC;--slate:#474C57;--ink:#13161D;--m:64px;--g:32px;--ch:160px;--hc:96px;--nav:80px;--serif:Newsreader,Georgia,serif}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-html.lenis{scroll-behavior:auto}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--light);color:var(--dark);font:400 16px/24px var(--sans);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--light);color:var(--ink);font:400 20px/30px Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
-button,input{font:inherit;color:inherit}
-h1,h2,h3,p,ul,ol,dl,dd,fieldset,figure,blockquote{margin:0;padding:0}
+p,h1,h2,h3,ul,ol,figure,blockquote{margin:0;padding:0}
 ul,ol{list-style:none}
-fieldset{border:0;min-width:0}
-legend{padding:0}
-em{font-style:italic}
-.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button,input,select{font:inherit;color:inherit}
+em{font-style:normal}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--light);padding:8px 16px}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g)}
+.d160,.d128,.d96,.h2,.t48,.t32,.t32l{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 48}
+.d160{font-size:160px;line-height:152px;letter-spacing:-6px}
+.d128{font-size:128px;line-height:120px;letter-spacing:-4px}
+.d96{font-size:96px;line-height:96px;letter-spacing:-2px}
+.h2{font-size:64px;line-height:72px;letter-spacing:-2px}
+.t48{font-size:48px;line-height:56px;letter-spacing:-1px}
+.t32{font-weight:400;font-size:32px;line-height:40px;letter-spacing:-1px}
+.t32l{font-size:32px;line-height:40px;letter-spacing:-1px}
+.t24{font-size:24px;line-height:32px}
+.t20{font-size:20px;line-height:30px}
+.t16,.t14{font-size:16px;line-height:24px}
+.mute{color:var(--slate)}
+.link{font-weight:500;font-size:16px;line-height:24px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;background:none;border:0;padding:0;cursor:pointer}
+.link:hover{text-decoration-thickness:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;line-height:24px;padding:0 32px;background:var(--ink);color:var(--light);border:0;font-weight:500;font-size:16px;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:#2A2F3A}
+.btn[disabled]{opacity:.6;cursor:default}
+.ch{padding:var(--ch) 0}
+.stone{background:var(--stone)}
+[data-rise]{opacity:calc(.001 + var(--p,1));transform:translateY(calc((1 - var(--p,1)) * 32px))}
 
-/* chapters */
-.ch{position:relative;padding:var(--ch) 0}
-.dark{background:var(--dark);color:var(--light)}
-.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
-.full{grid-column:1/-1}
+/* ---------- nav: solid porcelain bar ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav);background:var(--light);border-bottom:1px solid rgba(19,22,29,.08)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:400;font-size:28px;line-height:32px;letter-spacing:6px;text-decoration:none}
+.nav ul{display:flex;gap:40px;margin-left:96px;margin-right:auto}
+.nav ul a{font-size:16px;line-height:24px;text-decoration:none}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav .btn{height:48px;padding:0 24px}
 
-/* type roles */
-.t208{font:400 208px/184px var(--serif);letter-spacing:-4px}
-.t160{font:400 160px/144px var(--serif);letter-spacing:-2px}
-.t96{font:400 96px/96px var(--serif);letter-spacing:-2px}
-.t64{font:400 64px/72px var(--serif);letter-spacing:-1px}
-.t32{font:400 32px/40px var(--serif);letter-spacing:0}
-.t24{font:400 24px/32px var(--sans)}
-.t16{font:400 16px/24px var(--sans)}
-.t14{font:400 14px/20px var(--sans)}
-.mute{opacity:.68}
-.dark .mute{opacity:.6}
-.logo{font:400 32px/40px var(--serif);letter-spacing:8px;text-decoration:none}
+/* ---------- 01 hero scene: split → full video ---------- */
+.hs{position:relative;height:260vh}
+.hs-pin{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden;background:var(--light)}
+.hs-vid{position:absolute;inset:var(--nav) 0 0 0;clip-path:inset(0 0 0 var(--l,50%));background:#DDE3EA}
+.hs-vid video,.hs-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs-vid::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(19,22,29,.12)}
+.hs-vid::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(19,22,29,.6),rgba(19,22,29,0) 60%);opacity:var(--q,0)}
+.hs-h{position:absolute;left:0;right:0;top:calc(var(--nav) + (100% - var(--nav)) * .5 - 200px);opacity:calc(1 - var(--q,0) * 2.5);transform:translateY(calc(var(--q,0) * -64px))}
+.hs-h .wrap{position:relative}
+.hs-h h1,.hs-h p.d160{display:block}
+.hs-h .ink{color:var(--ink);clip-path:inset(0 calc(100% - var(--s,50%)) 0 0)}
+.hs-h .wht{position:absolute;inset:0 var(--m);color:#fff;clip-path:inset(0 0 0 var(--s,50%))}
+.hs-foot{position:absolute;left:0;right:0;bottom:64px;opacity:calc(1 - var(--a,0) * 2.4)}
+.hs-foot .t24{max-width:528px}
+.hero-cta{display:flex;align-items:center;gap:32px;margin-top:32px}
+.hs-line{position:absolute;left:0;right:0;bottom:96px;color:#fff;opacity:calc((var(--q,0) - .45) * 1.82);transform:translateX(calc((1 - var(--q,0)) * 24vw))}
+.hs-line p{max-width:1184px}
 
-/* headings: both lines on one left edge; the accent word is the only change, in the pale porcelain-blue */
-.stair{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
-.stair>span{grid-column:1/-1;display:block}
-.stair>span+span{grid-column:1/-1}
-h1 em,h2 em,.fd-q em{color:inherit}
-.dark h2 em,.dark .rv-list em{color:inherit}
-.fd-name em{color:inherit}
+/* ---------- 02 founder scene: the portrait between the words grows to the full screen ---------- */
+.fz{position:relative;height:300vh;background:var(--light)}
+.fz-pin{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden}
+.fz-text{position:absolute;left:0;right:0;top:calc(var(--nav) + (100% - var(--nav)) * .5 - 144px)}
+.fz-text .w{color:var(--ink);opacity:calc(.18 + .82 * var(--w,1))}
+.ph{display:inline-block;width:192px;height:96px;margin:0 8px;vertical-align:-4px}
+.fz-img{position:absolute;left:var(--x,0);top:var(--y,0);width:var(--iw,100%);height:var(--ih,100%);overflow:hidden;z-index:2}
+.fz-img img{width:100%;height:100%;object-fit:cover;object-position:80% 32%;transform:scale(calc(1 + 1.6 * (1 - var(--g,1))));transform-origin:82% 26%}
+.fz-text{opacity:calc(1 - var(--g,0))}
+.fz-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,22,29,.66),rgba(19,22,29,.2) 55%,rgba(19,22,29,0)),linear-gradient(0deg,rgba(19,22,29,.4),rgba(19,22,29,0) 50%);opacity:var(--c,0)}
+.fz-quote{position:absolute;left:0;right:0;bottom:64px;z-index:3;color:#fff;opacity:var(--c,0);transform:translateY(calc((1 - var(--c,0)) * 32px))}
+.fz-quote blockquote{max-width:704px}
+.fz-quote .t20{margin-top:24px;max-width:528px;color:rgba(255,255,255,.8)}
 
-/* buttons & links */
-.btn{display:inline-flex;align-items:center;gap:0;height:48px;padding:0 32px;border-radius:0;border:0;background:var(--light);color:var(--dark);font:500 14px/20px var(--sans);letter-spacing:1px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:opacity .2s}
-.btn:hover{opacity:.8}
-.btn>[aria-hidden]{margin-left:12px}
-.btn.inv{background:var(--dark);color:var(--light)}
-.tlink{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer}
-.tlink:hover{opacity:.68}
-.line{height:1px;background:currentColor;opacity:.14}
-.dark .line{opacity:.16}
+/* ---------- 03 treatments: pinned ink chapter, one treatment per step ---------- */
+.tz{position:relative;height:400vh;background:var(--ink);color:var(--light)}
+.tz-pin{position:sticky;top:0;height:100vh;min-height:720px;overflow:hidden}
+.tz-pin>.wrap{position:relative;height:100%;padding-top:calc(var(--nav) + 64px);padding-bottom:64px}
 
-/* ===== 01 hero ===== */
-/* pinned for three screens: the reeded glass of the cabinet door clears from her face outwards */
-/* light: porcelain page, her photo is a panel from column 8 to the right edge; type never sits on the photo */
-.hero{position:relative;height:100vh;min-height:640px;color:var(--dark);background:var(--light);
-  --col:calc((min(100vw,1440px) - 2 * var(--m) - 11 * var(--g)) / 12);
-  --edge:calc(max(0px,(100vw - 1440px) / 2) + var(--m))}
-.hero-stage{position:relative;height:100%;overflow:hidden}
-/* the veneer is the hero object: no frame, its backdrop melts into the page on the left and at the bottom */
-.hero-img{position:absolute;top:0;bottom:0;right:0;left:0;overflow:hidden;pointer-events:none}
-.hero-img img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:100% 50%} /* subject on the right, plain backdrop under the type (Odyssée hero) */
-.hero-img canvas{display:none}
+.tz h2{color:var(--light)}
+.tz-col{position:absolute;top:calc(var(--nav) + 64px);bottom:64px;left:calc(var(--m) + 6 * ((100% - 2 * var(--m) - 11 * var(--g)) / 12 + var(--g)));right:var(--m);display:flex;flex-direction:column}
+.tz-list{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:48px}
+.tz-list button{font-family:var(--serif);font-weight:300;font-size:32px!important;line-height:40px!important;letter-spacing:-1px}
+.tz-list button{background:none;border:0;padding:0;text-align:left;cursor:pointer;font-size:20px;line-height:30px;color:var(--mist);transition:color .3s}
+.tz-list button[aria-current="true"]{color:var(--light)}
+.tz-names{position:absolute;left:var(--m);bottom:64px;height:120px;width:calc(5 * (100% - 2 * var(--m) - 11 * var(--g)) / 12 + 4 * var(--g));z-index:1}
+.tz-names p{position:absolute;left:0;bottom:0;white-space:nowrap;opacity:0;transform:translateY(48px);transition:opacity .5s,transform .5s}
+.tz-names p.on{opacity:1;transform:none}
+.tz-media{position:absolute;left:0;top:var(--nav);bottom:0;width:calc((100% - min(100%,1440px)) / 2 + var(--m) + 5 * (min(100%,1440px) - 2 * var(--m) - 11 * var(--g)) / 12 + 4 * var(--g));overflow:hidden}
+.tz-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:60% 50%;opacity:0;transform:scale(1.12);transition:opacity .6s,transform 1.2s}
+.tz-media img.on{opacity:1;transform:scale(1.04)}
+.tz-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(19,22,29,.6),rgba(19,22,29,0) 40%),linear-gradient(270deg,rgba(19,22,29,1),rgba(19,22,29,0) 24%)}
 
-.hint{display:none}
-/* frosted glass bar: stays on top through the whole page, the cold porcelain blurs through it */
-.nav{position:fixed;z-index:50;top:0;left:0;right:0;background:rgba(238,243,248,.64);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.64)}
-.nav.top{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none} /* over the hero photo the bar is transparent, glass only after scroll (Odyssée) */
-html{scroll-padding-top:80px}
-.nav{transition:background .3s,color .3s,box-shadow .3s}
-.nav.on-dark{background:rgba(12,17,23,.56);color:var(--light);box-shadow:inset 0 -1px 0 rgba(238,243,248,.08)}
-.nav.on-dark .btn{background:var(--light);color:var(--dark)}
-.nav .wrap{align-items:center;height:80px}
-.nav .logo{grid-column:1/3}
-.nav ul{grid-column:3/8;display:flex;gap:40px}
-.nav ul a{text-decoration:none}
-.nav ul a:hover{opacity:.68}
-.burger{display:none;width:48px;height:48px;border-radius:0;border:0;background:none;color:inherit;cursor:pointer;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.burger i{display:block;width:18px;height:2px;background:var(--dark);transition:transform .3s}
-.nav.open .burger i:first-child{transform:translateY(4px) rotate(45deg)}.nav.open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
-.nav .btn{grid-column:10/13;justify-self:end;height:48px;padding:0 20px}
-/* luxury: the nav CTA is a quiet underlined link, not a second button (Aman, Odyssee) */
-.nav .btn,.nav.on-dark .btn{height:auto;padding:4px 0;background:none;color:inherit;border-bottom:1px solid currentColor;font:400 16px/24px var(--sans);letter-spacing:0}
-.hero-body{position:absolute;z-index:2;left:0;right:0;bottom:64px}
-.hero h1{grid-column:1/10;white-space:nowrap;margin-bottom:var(--ht);--p:1}
-.hero h1>span+span{grid-column:1/-1}
-.hero-lead{grid-column:1/5}
-.hero-cta{grid-column:1/5;margin-top:var(--tl)}
+.tz-cards{position:relative;margin-top:auto;height:232px}
+.tz-card{max-width:528px}
+.tz-card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .5s}
+.tz-card.on{opacity:1}
+.tz-card img{display:none}
+.tz-card .t20{color:rgba(242,243,245,.8)}
+.tz-card .price{margin-top:32px}
+.tz-card .link{margin-top:16px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
+.tz-card h3{display:none}
 
-/* ===== 02 manifesto ===== */
-/* a plain chapter (no pin, no empty half-screen): the words come out from behind reeded glass one by one as it scrolls in */
-.man{position:relative;padding:var(--ch) 0}
-.man-stage{position:static}
-.man::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:calc(1 - var(--P,1));
-  background:repeating-linear-gradient(90deg,rgba(12,17,23,.05) 0,rgba(12,17,23,0) 2px,rgba(255,255,255,0) 12px,rgba(255,255,255,.55) 19px,rgba(255,255,255,0) 22px)}
-.man-stage .wrap{position:relative;width:100%}
-.man h2{--p:1}
-.man .w{display:inline-block}
-.man .cap{grid-column:4/-1;opacity:min(.68,calc((var(--P,1) - .78) * 5))}
-
-/* ===== 03 founder ===== */
-/* split like the refs: portrait bleeds off the left edge, her name crosses from the photo onto the page */
-.fd{padding:0}
-.fd .wrap{min-height:max(100vh,720px);grid-template-rows:auto 1fr auto auto}
-.fd-img{grid-column:1/7;grid-row:1/-1;position:relative;overflow:hidden;margin-left:calc(-1 * (var(--m) + max(0px, (100vw - 1440px) / 2)));clip-path:inset(calc((1 - var(--p,1)) * 100%) 0 0 0)}
-.fd-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(calc(1.12 - var(--p,1) * .12))}
-.fd-q{grid-column:8/13;grid-row:1;padding-top:var(--ch)}
-.fd-name{grid-column:8/13;grid-row:3;margin:var(--hc) 0;white-space:nowrap}
-.fd-bio{grid-column:8/13;grid-row:4}
-.fd-bio .t16{max-width:416px}
-.fd-bio .t16+.t16{margin-top:var(--tt)}
-.fd-cap{grid-column:8/13;grid-row:4;padding:0 0 var(--ch)}
-.fd-cap .t16{margin-top:var(--lv);max-width:416px}
-
-.fd-q,.rv-grid blockquote{text-indent:-.36em}
-h1,h2,blockquote{text-wrap:balance}
-
-/* ===== 04 services ===== */
-.sv h2{margin-bottom:var(--hc)}
-/* one big list: the open row shows its text, the photo on the right follows it */
-.sv-list{grid-column:1/6;grid-row:3;align-self:start}
-.sv-item{}
-.sv-item button{display:flex;justify-content:space-between;align-items:baseline;gap:var(--ht);width:100%;padding:24px 0;background:none;border:0;color:inherit;cursor:pointer;text-align:left}
-.sv-item:first-child button{padding-top:0}
-.sv-item button .t64{opacity:.56;transition:opacity .3s,transform .3s}
-.sv-item button .t16{opacity:.6}
-.sv-item button:hover .t64,.sv-item button[aria-expanded="true"] .t64{opacity:1;transform:translateX(16px);font-style:italic}
-.sv-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
-.sv-detail>div{overflow:hidden;padding-left:16px}
-.sv-item.on .sv-detail{grid-template-rows:1fr}
-.sv-detail .t16{max-width:416px}
-.sv-detail .t16+.t16{margin-top:var(--tt)}
-.sv-detail .tlink{display:inline-block;margin:var(--ht) 0 var(--ht)}
-.sv-img{grid-column:7/13;grid-row:3;align-self:stretch;min-height:720px;margin-right:calc(-1 * (var(--m) + max(0px, (100vw - 1440px) / 2)));position:relative;overflow:hidden;clip-path:inset(calc((1 - var(--p,1)) * 100%) 0 0 0)}
-[data-rise]{opacity:calc(.16 + var(--p,1) * .84);transform:translateY(calc((1 - var(--p,1)) * 32px))}
-.sv-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}
-.sv-img img.on{opacity:1}
-
-/* ===== 05 case ===== */
-.cs h2{margin-bottom:var(--hc)}
-.cmp{grid-column:1/6;position:relative;aspect-ratio:1/1;overflow:hidden;--x:50%;user-select:none;touch-action:pan-y}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+/* ---------- 04 case ---------- */
+.cmp{position:relative;margin-top:var(--hc);aspect-ratio:2/1;overflow:hidden;background:var(--stone);--x:85%;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cmp .after{clip-path:inset(0 0 0 var(--x))}
-.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--light);pointer-events:none}
-.cmp .knob{position:absolute;top:84%;left:var(--x);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--light);display:grid;place-items:center;font:400 16px/24px var(--sans);pointer-events:none}
-.cmp .pill{position:absolute;top:24px;height:36px;padding:8px 20px;border-radius:999px;background:var(--light);font:400 14px/20px var(--sans)}
-.cmp .pill.l{left:24px}.cmp .pill.r{right:24px}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.cs-side{grid-column:7/13;align-self:start}
-.cs-list li{padding:0;height:auto}
-.cs-list li+li{margin-top:var(--ht)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:var(--x);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;box-shadow:0 2px 12px rgba(19,22,29,.12);pointer-events:none}
+.cmp .lab{position:absolute;top:24px;font-size:16px;line-height:24px;color:var(--ink)}
+.cmp .lab.b{left:32px}.cmp .lab.a{right:32px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--g);margin-top:32px}
+.facts li{transition:opacity .4s}
+.facts li.dim{opacity:.3}
+.facts .t20{margin-top:16px}
 
-.cs-list li{display:block}
+/* ---------- 05 reviews ---------- */
+.revs{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--g);margin-top:var(--hc)}
+.rev{background:var(--light);padding:32px;display:flex;flex-direction:column;gap:24px}
+.rev-who{display:flex;align-items:center;gap:16px}
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--stone);display:grid;place-items:center;font-family:var(--serif);font-size:20px;line-height:24px}
+.stars{display:flex;gap:4px}
+.rev>.t20:last-child{font-family:var(--serif);font-size:24px;line-height:32px;font-weight:300}
 
-.cs-list .t16{margin-top:var(--lv)}
-/* panels (White Desert «Our trips»): hover or tap opens one wide; the story sits in the last four columns */
-.pans{grid-column:1/-1;display:flex;gap:var(--g);height:640px}
-.pan{position:relative;flex:1 1 0;min-width:0;padding:0;border:0;margin:0;background:var(--dark);overflow:hidden;cursor:pointer;transition:flex-grow .7s cubic-bezier(.65,0,.35,1)}
-.pan.wide{flex-grow:2.6}
-.pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 36%}
-.pan .pill{position:absolute;left:24px;bottom:24px;padding:8px 16px;border-radius:0;background:rgba(238,243,248,.64);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--dark);white-space:nowrap}
-.pans .cs-side{flex:0 0 calc((100% - 11 * var(--g)) / 12 * 4 + 3 * var(--g));align-self:end}
-.cs-notes{margin-top:var(--hc)}
-.cs-notes p+p{margin-top:var(--tt)}
-
-
-/* ===== 07 reviews ===== */
-/* one compact chapter (Tengile, White Desert): heading with the rating beside it, four remarks in two rows */
-.rv{padding:var(--ch) 0}
-.rv h2{grid-column:1/9;grid-row:1;margin:0}
-.rv-proof{grid-column:10/13;grid-row:1;align-self:end;justify-self:end;margin:0;display:flex;align-items:baseline;gap:16px}
-.rv-grid{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:subgrid;row-gap:var(--fg);margin-top:var(--hc)}
-.rv-grid li{grid-column:span 6}
-.rv-grid blockquote{max-width:640px}
-.rv-grid .t14{margin-top:var(--tt)}
-.rv q{quotes:none}
-
-/* ===== 08 prices + FAQ ===== */
-.pr h2{margin-bottom:var(--hc)}
-/* no SaaS pricing card: consultation and prices sit on the same hairlines as the FAQ */
-.card{grid-column:1/6;align-self:start}
-.card p.t16{margin-top:var(--lv)}
-.card ul{margin-top:var(--ht)}
-.card li{height:40px;padding-top:8px}
-.card .btn{margin-top:var(--tl)}
-.plist{grid-column:7/13}
-.plist li{display:grid;grid-template-columns:1fr auto;column-gap:32px;align-items:baseline;padding:24px 0}
-.plist li{border-top:1px solid rgba(12,17,23,.14)}
-.plist li:first-child{border-top:0;padding-top:0}
-.plist li:last-child{border-bottom:1px solid rgba(12,17,23,.14)}
+/* ---------- 06 FAQ ---------- */
+.faq-grid{margin-top:var(--hc);align-items:start}
+.faq-img{grid-column:1/6;aspect-ratio:528/608;object-fit:cover;width:100%}
+.faq{grid-column:7/13}
+.faq li{border-bottom:1px solid rgba(19,22,29,.12)}
+.faq li:first-child button{padding-top:0}
+.faq button{display:flex;justify-content:space-between;align-items:center;gap:32px;width:100%;padding:24px 0;background:none;border:0;text-align:left;cursor:pointer;font-family:var(--serif);font-weight:300;font-size:32px;line-height:40px;letter-spacing:-1px}
+.faq button i{font-style:normal;font-weight:300;flex:none}
+.faq .ans{padding-bottom:24px;max-width:576px}
+.faq-more{margin-top:48px}
+.faq-more .t20{margin-top:16px}
+.faq-more .link{display:inline-block;margin-top:16px}
 
 
-.plist .t16{grid-column:1;margin-top:var(--lv)}
-
-.plist .price{grid-row:1;grid-column:2;text-align:right;white-space:nowrap} /* "from" is part of the price phrase: same size, muted (White Desert: "Starting point US $75,250") */
-.faq-h{grid-column:1/7;display:grid;grid-template-columns:subgrid;align-self:start;margin-top:var(--ch)}
-.pr .faq-h{margin-bottom:0}
-.faq-h>span+span{grid-column:1/-1}
-.faq{grid-column:7/13;margin-top:var(--ch)}
-/* no white cards: hairlines on the porcelain page, questions in the serif (Odyssée, Aman) */
-.faq li{border-top:1px solid rgba(12,17,23,.14)}
-.faq li:last-child{border-bottom:1px solid rgba(12,17,23,.14)}
-.faq button{display:flex;justify-content:space-between;align-items:baseline;gap:32px;width:100%;padding:24px 0;background:none;border:0;cursor:pointer;text-align:left;font:400 32px/40px var(--serif)}
-.faq li:first-child button{padding-top:24px}
-.faq button::after{content:"+";width:16px;text-align:center}
-.faq button[aria-expanded="true"]::after{content:"–"}
-.faq .ans{max-width:528px;margin-top:-8px;padding:0 0 24px}
-.faq .ans[hidden]{display:none}
-
-/* ===== 09 booking ===== */
-.bk h2{margin-bottom:var(--ht)}
-.bk-left{grid-column:1/8}
-.bk-lead{max-width:416px;margin-bottom:var(--hc)}
-.lab{display:block;font:400 14px/20px var(--sans);opacity:.6;margin-bottom:var(--lc)}
-/* booking = one appointment type (60-min consultation), so day and time are one choice: a week of day columns with
-   their free times, after Doctolib's slot grid. Times are text with a hairline frame when picked: the only filled
-   black shape is the action button. The form lives in the visit card (Aman's booking panel), fields carry their
-   label inside (Casa Momo /book, Awwwards SOTD 02.12.2026); the reason is an optional select, as Doctolib's "motif". */
-.wk{max-width:752px}
-.wk-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:var(--lc)}
-.wk-nav{display:flex;gap:8px} /* 32px arrows = the title line, so the head is one text line tall */
-.wk-btn{display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid rgba(12,17,23,.24);border-radius:0;background:none;color:var(--dark);cursor:pointer;transition:border-color .2s,opacity .2s}
-.wk-btn:hover{border-color:var(--dark)}
-.wk-btn:disabled{opacity:.24;cursor:default;border-color:rgba(12,17,23,.24)}
-.wk-cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:8px;border-top:1px solid rgba(12,17,23,.14)}
-.wk-cols:empty{display:none}
-.wd-col{display:flex;flex-direction:column;gap:8px}
-.wd-h{display:flex;flex-direction:column;align-items:center;padding:16px 0;border-bottom:1px solid rgba(12,17,23,.14);margin-bottom:8px}
-.wd-h .t14{opacity:.6}
-.wd-n{font:400 24px/32px var(--serif)}
-.wd-col.off .wd-h{opacity:.32}
-.wd-none{display:flex;align-items:center;justify-content:center;height:40px;opacity:.32}
-.tm{position:relative;display:flex}
+/* ---------- 07 booking ---------- */
+.bk-head{text-align:center}
+.bk-head .t24{margin:24px auto 0;max-width:864px}
+.bk-row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);margin-top:var(--hc);align-items:stretch}
+.bk-left{grid-column:1/9;background:var(--light);padding:48px;display:flex;flex-direction:column}
+#bk-form{display:flex;flex-direction:column;flex:1}
+.wk{flex:1}
+.wk-head{display:flex;justify-content:space-between;align-items:center}
+.wk-nav{display:flex;gap:8px}
+.wk-btn{width:32px;height:32px;padding:0;display:grid;place-items:center;background:var(--light);border:1px solid rgba(19,22,29,.16);cursor:pointer}
+.wk-btn[disabled]{opacity:.3;cursor:default}
+.wk-cols{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:16px;border-top:1px solid rgba(19,22,29,.1);padding-top:16px}
+.wd-col{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0}
+.wd-h{display:flex;flex-direction:column;align-items:center;padding-bottom:8px}
+.wd-h .t14{color:var(--slate)}
+.wd-n{font-family:var(--serif);font-size:24px;line-height:32px}
+.wd-col.off .wd-h{opacity:.4}
+.wd-none{text-align:center;opacity:.4}
+.tm{position:relative;display:block;cursor:pointer}
 .tm input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.tm span{display:flex;align-items:center;justify-content:center;width:100%;height:40px;border:1px solid transparent;transition:border-color .2s}
-.tm:hover span{border-color:rgba(12,17,23,.24)}
-.tm input:checked+span{border-color:var(--dark)}
-.tm input:focus-visible+span{outline:2px solid var(--dark);outline-offset:2px}
-.field{position:relative}
-.field+.field{margin-top:var(--lc)}
-.field .fl{position:absolute;left:16px;top:8px;font:400 14px/20px var(--sans);opacity:.6;pointer-events:none}
-.field input,.field select{width:100%;height:64px;padding:24px 16px 0;border-radius:0;border:1px solid rgba(12,17,23,.24);background:transparent;color:var(--dark);font:inherit;outline:0;transition:border-color .2s;-webkit-appearance:none;appearance:none}
-.field.sel select{padding-right:48px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%230C1117' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 16px center}
-.field input:hover,.field select:hover{border-color:rgba(12,17,23,.48)}
-.field input:focus,.field select:focus{border-color:var(--dark)}
-.field input[aria-invalid="true"]{border-color:#B3261E}
-.err{font:400 14px/20px var(--sans);color:#B3261E;min-height:0}
+.tm span{display:block;text-align:center;padding:8px 0;border:1px solid transparent}
+.tm:hover span{border-color:rgba(19,22,29,.2)}
+.tm input:checked+span{background:var(--ink);color:var(--light)}
+.tm input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.state{margin-top:16px}
+.err{color:#B3261E;font-size:16px;line-height:24px}
 .err:empty{display:none}
-.err:not(:empty){margin-top:8px}
-.state{margin-top:var(--lc)}
-.state[hidden]{display:none}
-.hp{position:absolute;left:-9999px}
-.ticket{grid-column:9/13;align-self:start;background:#fff;border-radius:4px;padding:48px;position:sticky;top:96px} /* the card holds the form and stays beside the week (Aman's booking panel) */
-.ticket .addr{margin-top:8px}
-.tk-when{margin-top:var(--tl)}
-.tk-when .t32{margin-top:var(--lv);transition:opacity .3s}
-.tk-when .t32.empty{opacity:.48}
-.perf{height:4px;margin:22px 0;background-image:radial-gradient(circle,rgba(12,17,23,.24) 2px,transparent 2.2px);background-size:14px 4px;background-repeat:repeat-x}
-.ticket .btn{width:100%;justify-content:center;margin-top:var(--tl)}
-.ticket .tk-foot{margin-top:var(--lc)}
-.ticket.sent .tk-form{display:none}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--g);margin-top:48px}
+.steps .t16{margin-top:8px}
 .done[hidden]{display:none}
-.done h3{margin-bottom:var(--lc)}
-.done .code{font:400 32px/40px var(--serif);letter-spacing:4px;margin:var(--ht) 0 var(--lc)}
-.done .row{display:flex;gap:32px;margin-top:var(--tl)}
+.done .t32{margin-bottom:16px}
+.done .code{font-family:var(--serif);font-size:32px;line-height:40px;font-weight:300;letter-spacing:4px;margin:24px 0 8px}
+.done .row{display:flex;gap:32px;flex-wrap:wrap;margin-top:32px}
+.ticket{grid-column:9/13;background:var(--light);padding:48px;display:flex;flex-direction:column}
+.ticket .logo{display:block}
+.ticket .addr{margin-top:8px}
+.tk-when{margin-top:32px}
+.tk-when .t32l{margin-top:8px}
+.tk-when .empty{opacity:.5}
+.perf{height:2px;margin:24px 0 22px;background:radial-gradient(circle,rgba(19,22,29,.3) 1px,transparent 1.2px) 0 0/8px 2px repeat-x}
+.tk-form{display:flex;flex-direction:column;gap:16px;flex:1}
+.field{position:relative}
+.fl{position:absolute;left:16px;top:8px;font-size:16px;line-height:24px;color:var(--slate);pointer-events:none}
+.field input,.field select{width:100%;height:64px;padding:32px 16px 8px;border:1px solid rgba(19,22,29,.16);background:var(--light);border-radius:0;font-size:16px;-webkit-appearance:none;appearance:none}
+.field select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%2313161D' stroke-width='1.2'/%3E%3C/svg%3E") right 16px center no-repeat var(--light)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--ink)}
+.field input[aria-invalid="true"]{border-color:#B3261E}
+.field .err{margin-top:4px}
+.hp{position:absolute;left:-9999px}
+.ticket .btn{margin-top:16px;width:100%}
+.tk-foot{margin-top:16px}
 
-/* ===== 10 footer ===== */
-.ft{padding:0}
-/* pinned: the hero in reverse - the reeded glass clears onto the atelier */
-.ft-stage{position:relative;height:200vh}
-.ft-pin{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden}
-.ft-img{position:absolute;inset:0;background:var(--light)}
-.ft-img img,.ft-img canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* ---------- 08 footer ---------- */
+.ft{background:var(--ink);color:var(--light);padding:96px 0 64px}
+.ft-cols{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--g)}
+.ft-cols h2{font-weight:400;font-size:16px;line-height:24px;color:var(--mist)}
+.ft-cols .t20{margin-top:16px}
+.ft-cols .t20 a{text-decoration:none}
+.ft-cols .t20 a:hover{text-decoration:underline;text-underline-offset:4px}
+.ft-cols .sub{display:inline-block;margin-top:16px}
+.ft .mute{color:var(--mist)}
+.ft-word{margin-top:128px}
+.ft-word svg{display:block;width:100%;height:auto;overflow:visible}
+.ft-word text{font-family:var(--serif);font-weight:300;fill:var(--light)}
+.ft-bottom{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--g);margin-top:96px;color:var(--mist)}
+.ft-bottom a{text-decoration:none}
+.ft-bottom a:hover{text-decoration:underline;text-underline-offset:4px}
 
-.ft-img.webgl img{visibility:hidden}
-.ft-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(238,243,248,.8) 0%,rgba(238,243,248,.48) 48%,rgba(238,243,248,0) 72%);pointer-events:none}
-.ft-pin .wrap{position:relative;padding-top:var(--ch)}
-.ft-pin .ft-cta{position:absolute;z-index:2;left:0;right:0;bottom:64px;padding-top:0}
-.ft-cta .t16{grid-column:1/5;align-self:center;max-width:352px}
-.ft-cta .btn{grid-column:5/9;align-self:center;justify-self:start}
-.ft-cols{padding-top:var(--hc)}
-.ft-col{grid-column:span 3}
-.ft-col .t16{margin-top:var(--lv)}
-.ft-col .ft-status{display:flex;align-items:center;gap:8px;margin-top:var(--it);white-space:nowrap}
-.ft-status i{display:block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--dark)}
-.ft-status.closed i{opacity:.32}
-.ft-col .tlink{display:inline-block;margin-top:var(--lv)}
-.ft-col a{text-decoration:none}
-.ft-col a:hover{opacity:.68}
-.ft-base{margin-top:var(--hc);padding-bottom:48px;align-items:center}
-/* the lower footer is frosted glass: the atelier, blurred, behind a pale porcelain pane */
-.ft-glass{position:relative;overflow:hidden;isolation:isolate}
-.ft-glass::before{content:"";position:absolute;inset:-64px;z-index:-2;background:url(images/v3-atelier.webp) 50% 100%/cover;filter:blur(40px) saturate(140%)}
-.ft-glass::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(238,243,248,.56);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
-.ft-base .logo{grid-column:1/4}
-.ft-base .c1{grid-column:4/7}
-.ft-base .c2{grid-column:7/10}
-.ft-base .top{grid-column:10/13;justify-self:start;text-decoration:none}
+/* ---------- 05 reviews: dark chapter, one voice at a time ---------- */
+.rz{position:relative;height:400vh;background:var(--ink);color:var(--light)}
+.rz-pin{position:sticky;top:0;height:100vh;min-height:720px;overflow:hidden}
+.rz-pin>.wrap{position:relative;height:100%}
+.rz h2{position:absolute;left:var(--m);top:calc(var(--nav) + 64px);color:var(--mist)}
+.rz-list{list-style:none;margin:0;padding:0}
+.rz-q{position:absolute;left:var(--m);top:50%;width:calc((100% - 2 * var(--m) - 11 * var(--g)) / 12 * 10 + 9 * var(--g));transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.rz-q.on{opacity:1;visibility:visible}
+.rz-q blockquote{margin:0}
+.rz-q .w{opacity:calc(.16 + .84 * var(--w,0))}
+.rz-who{display:flex;align-items:center;gap:16px;margin-top:48px;color:var(--mist)}
+.rz-who .stars{color:var(--light)}
+.rz-names{position:absolute;left:var(--m);bottom:64px;display:flex;gap:32px}
+.rz-names button{background:none;border:0;padding:0;font:inherit;font-size:20px;line-height:30px;color:var(--mist);cursor:pointer;transition:color .3s}
+.rz-names button[aria-current="true"]{color:var(--light)}
+.rz-names button:focus-visible{outline:2px solid var(--light);outline-offset:4px}
+.st .rz{height:auto;padding:var(--ch) 0}
+.st .rz-pin{position:relative;height:auto;min-height:0;overflow:visible}
+.st .rz h2,.st .rz-q{position:static;transform:none;opacity:1;visibility:visible;width:auto}
+.st .rz-list{display:flex;flex-direction:column;gap:64px;margin-top:var(--hc)}
+.st .rz-q .h2{font-size:32px;line-height:40px;letter-spacing:0}
+.st .rz-q .w{opacity:1}
+.st .rz-who{margin-top:16px;align-items:flex-start}
+.st .rz-who .stars{margin-top:8px}
+.st .rz-names{display:none}
 
-/* ===== tablet 768–1199 ===== */
+/* ---------- 08 ticket: dark card, prints in on scroll, stub flies to the nav after booking ---------- */
+.ticket{background:var(--ink)!important;color:var(--light);transform:translateY(calc((1 - var(--tp,1)) * 96px)) rotate(calc((1 - var(--tp,1)) * 2deg));transform-origin:0 100%}
+.ticket .mute,.ticket .fl{color:var(--mist)}
+.ticket .perf{background:radial-gradient(circle,rgba(242,243,245,.36) 1px,transparent 1.2px) 0 0/8px 2px repeat-x}
+.ticket .field input,.ticket .field select{background-color:transparent;color:var(--light);border-color:rgba(242,243,245,.24)}
+.ticket .field select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23F2F3F5' stroke-width='1.2'/%3E%3C/svg%3E") right 16px center no-repeat transparent}
+.ticket .field select option{color:var(--ink)}
+.ticket .field input:focus,.ticket .field select:focus{border-color:var(--light)}
+.ticket .btn{background:var(--light);color:var(--ink)}
+.ticket .btn:hover{background:#FFFFFF}
+.ticket .err{color:#F2B8B5}
+.stub{position:fixed;z-index:60;background:var(--ink);color:var(--light);padding:32px 48px;pointer-events:none;transform-origin:50% 0;box-shadow:0 24px 48px rgba(19,22,29,.24);transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .4s}
+.stub .logo{display:block}
+.stub .code{font-family:var(--serif);font-weight:300;font-size:24px;line-height:32px;letter-spacing:4px;margin-top:16px}
+.stub.tear{transform:translate(8px,24px) rotate(-3deg)}
+.stub.fly{transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .9s ease-in}
+.nav .btn.booked{animation:none;background:var(--ink)}
+.nav .btn .bk-dot{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--light);transform:rotate(45deg)}
+
+/* ---------- 09 footer: the name rises letter by letter ---------- */
+.ft-word svg{overflow:hidden}
+/* ---------- 04 case: pinned, the photo grows to the stage, the slider sweeps before -> after ---------- */
+.cz{position:relative;height:320vh}
+.cz-pin{position:sticky;top:0;height:100vh;min-height:720px;overflow:hidden}
+.cz-pin>.wrap{position:relative;height:100%;padding-top:calc(var(--nav) + 64px)}
+.cz h2{opacity:calc(1 - var(--g,0) * 1.6)}
+html:not(.st) .cz .cmp{position:absolute;margin:0;left:var(--cl);top:var(--ct);width:var(--cw);height:var(--chh);aspect-ratio:auto}
+.cz .cmp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(0deg,rgba(19,22,29,.86),rgba(19,22,29,.4) 45%,rgba(19,22,29,0));opacity:var(--g,0);pointer-events:none}
+html:not(.st) .cz .facts{position:absolute;z-index:2;left:var(--cl);top:calc(var(--ct) + var(--chh));width:var(--cw);transform:translateY(-100%);margin:0;padding:0 32px 32px;color:var(--light);opacity:var(--g,0);pointer-events:none}
+html:not(.st) .cz .facts .t20{color:rgba(242,243,245,.8)}
+html:not(.st) .cz .facts li.dim{opacity:.24}
+.st .cz{height:auto;padding:var(--ch) 0}
+.st .cz-pin{position:relative;height:auto;min-height:0;overflow:visible}
+.st .cz-pin>.wrap{height:auto;padding-top:0}
+.st .cz h2{opacity:1}
+.st .cz .cmp::after{display:none}
+
+/* ---------- static mode (phone, reduced motion): scenes lie flat ---------- */
+.st .hs{height:auto}
+.st .hs::before{content:"";display:block;height:var(--nav)}
+.st .hs-pin{position:relative;height:auto;min-height:0;padding:var(--hc) 0 0;overflow:visible;display:flex;flex-direction:column}
+.st .hs-h{order:1}.st .hs-foot{order:2}.st .hs-vid{order:3}.st .hs-line{order:4}
+.st .hs-h,.st .hs-foot,.st .hs-line{position:relative;top:auto;bottom:auto;opacity:1;transform:none;text-align:left}
+.st .hs-h .wht{display:none}
+.st .hs-h .ink{clip-path:none}
+.st .hs-foot{margin-top:32px}
+.st .hs-vid{position:relative;inset:auto;clip-path:none;aspect-ratio:16/9;margin-top:var(--hc)}
+.st .hs-vid::after{display:none}
+.st .hs-line{color:var(--ink);padding:var(--ch) 0 0}
+.st .fz{height:auto;padding:var(--ch) 0}
+.st .fz-pin{position:relative;height:auto;min-height:0;overflow:visible}
+.st .fz-text{position:relative;top:auto;text-align:left}
+.st .fz-text .w{opacity:1}
+.st .ph{display:none}
+.st .fz-img{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:16/9;margin-top:var(--hc)}
+.st .fz-img::after{display:none}
+.st .fz-quote{position:relative;bottom:auto;color:var(--ink);opacity:1;transform:none;margin-top:32px}
+.st .fz-quote .t20{color:var(--slate);margin-top:16px}
+.st .tz{height:auto}
+.st .tz-pin{position:relative;height:auto;min-height:0;overflow:visible}
+.st .tz-pin>.wrap{height:auto;padding-top:var(--ch);padding-bottom:var(--ch)}
+.st .tz-list,.st .tz-names,.st .tz-media{display:none}
+.st .tz-col{position:static;display:block}
+.st .tz h2{position:static}
+.st .tz-cards{height:auto}
+.st .tz-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.st .tz-cards{position:static;width:auto;display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--g);margin-top:var(--hc)}
+.st .tz-card{position:static;opacity:1;justify-content:flex-start}
+.st .tz-card h3{display:block;margin-top:32px}
+.st .tz-card .t20{margin-top:16px}
+
+/* ---------- 1024 ---------- */
 @media (max-width:1199px){
   :root{--m:48px;--g:24px;--ch:128px;--hc:64px}
-  .t208{font-size:144px;line-height:128px;letter-spacing:-2px}
-  .t160{font-size:112px;line-height:104px;letter-spacing:-2px}
-  .t96{font-size:72px;line-height:72px;letter-spacing:-1px}
-  .t64{font-size:48px;line-height:56px;letter-spacing:-1px}
-  .nav ul{display:none}
-  .nav .logo{grid-column:1/7}
-  .nav .wrap{display:flex;gap:8px}.nav .logo{margin-right:auto}.burger{display:flex}
-  .nav.open ul{display:flex;flex-direction:column;gap:16px;position:absolute;top:80px;left:0;right:0;padding:32px var(--m) 48px;font:400 32px/40px var(--serif);background:rgba(238,243,248,.92);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
-  .hero-lead,.hero-cta{grid-column:1/7}
-  .fd-q,.fd-bio,.fd-cap{grid-column:8/13}.fd-name{grid-column:8/13}
-  .sv-list{grid-column:1/8}.sv-img{grid-column:8/13}
-  .pans{height:520px}
-
-  .card{grid-column:1/-1}.plist{grid-column:1/-1;margin-top:var(--hc)}
-  .faq-h{grid-column:1/-1}.faq{grid-column:1/-1;margin-top:var(--hc)}
-  .bk-left{grid-column:1/8}.ticket{grid-column:8/13;padding:32px}
-  .ft-col{grid-column:span 6;margin-bottom:var(--fg)}
-  .ft-base{margin-top:calc(var(--hc) - var(--fg))}
-  .ft-base .logo{grid-column:1/-1;margin-bottom:var(--lc)}.ft-base .c1{grid-column:1/5}.ft-base .c2{grid-column:5/11}
-}
-@media (max-width:1023px){
-  .nav ul{display:none}
-}
-/* ===== phone < 768 ===== */
-@media (max-width:767px){
-  :root{--m:24px;--g:16px;--ch:64px;--hc:48px;--ht:32px;--tl:32px;--fg:32px}
-  .wrap>*{grid-column:1/-1!important}
-  .t208{font-size:64px;line-height:64px;letter-spacing:-1px}
-  .t160{font-size:56px;line-height:56px;letter-spacing:-1px}
-  .t96{font-size:48px;line-height:48px;letter-spacing:-1px}
-  .t64{font-size:32px;line-height:40px;letter-spacing:0}
-  .t32{font-size:24px;line-height:32px;letter-spacing:0}
-  .t24{font-size:20px;line-height:28px}
-  .logo{font-size:24px;line-height:32px;letter-spacing:6px}
-  .stair{display:block}
-
-  .nav .wrap{height:80px;display:flex;justify-content:space-between}
-  .nav .btn{display:inline-flex}
-  .nav .btn .long{display:none}
-  .hero{height:220svh}
-  .hero-stage{height:100svh;min-height:560px}
-  /* phone: porcelain nav bar, then a tall crop around her face, then the type below it */
-  .hero{height:auto;min-height:0}.hero-stage{height:auto}
-  .hero-img{position:relative;margin-top:80px;height:52svh}
-  .hero-img img{position:absolute;inset:0;width:100%;height:100%;transform:none;object-fit:cover;object-position:100% 50%}
-  .hero-body{position:relative;bottom:auto;padding:24px 0 48px}
-  .hint{display:none}
-  .hero h1{margin-bottom:24px}
-  .hero-cta{margin-top:24px}
-  .hero .t208{font-size:64px;line-height:64px}
-  .fd .wrap{min-height:0;grid-template-rows:none}.fd-img,.fd-q,.fd-name,.fd-bio,.fd-cap,.sv-list{grid-row:auto}
-  .fd-img{order:-1;aspect-ratio:4/5;margin:0 calc(-1 * var(--m))}.fd-name{margin:var(--hc) 0 0;white-space:normal;color:var(--dark);mix-blend-mode:normal}.fd-name+.fd-bio{margin-top:var(--ht)}.fd-q{padding-top:var(--hc);order:1}.fd-bio{order:2}.fd-cap{order:3}.fd-bio{margin-top:var(--ht)}
-  .sv-img{grid-row:auto;aspect-ratio:4/5;min-height:0;margin:var(--hc) calc(-1 * var(--m)) 0}
-  .pans{flex-wrap:wrap;height:auto}.pan,.pan.wide{flex:1 1 calc(50% - var(--g) / 2);aspect-ratio:3/4}.pans .cs-side{flex:1 1 100%;margin-top:var(--ht)}.pan .pill{left:16px;bottom:16px}.pl-long{display:none} /* half-width panels: short label */
-  .cs-notes{margin-top:var(--ht)}
-  .rv h2,.rv-proof,.rv-grid{grid-row:auto}.rv-proof{justify-self:start;margin-top:var(--ht)}.rv-grid{display:block}.rv-grid li+li{margin-top:var(--ht)}
-  .card{padding:0}
-  .plist li{grid-template-columns:1fr auto;column-gap:16px}
-  .plist .price{grid-column:2;min-width:0}
-  .plist .price.t64{font-size:32px;line-height:40px}
+  .d160{font-size:112px;line-height:112px;letter-spacing:-4px}
+  .d128{font-size:88px;line-height:88px;letter-spacing:-2px}
+  .d96{font-size:72px;line-height:76px}
+  .h2{font-size:48px;line-height:56px;letter-spacing:-1px}
+  .t48{font-size:40px;line-height:48px}
+  .nav ul{gap:24px;margin-left:48px}
+  .hs-h{top:calc(var(--nav) + (100% - var(--nav)) * .5 - 160px)}
+  .fz-text{top:calc(var(--nav) + (100% - var(--nav)) * .5 - 120px)}
+  .ph{width:144px;height:72px}
+  .tz-names{height:88px}
+  .revs{grid-template-columns:repeat(2,1fr);row-gap:24px}
+  .facts{grid-template-columns:repeat(2,1fr);row-gap:32px}
+  .st .tz-cards{grid-template-columns:repeat(2,1fr);row-gap:64px}
+  .faq-img{grid-column:1/6}.faq{grid-column:6/13}
   .faq button{font-size:24px;line-height:32px}
-  .bk-left{grid-column:1/-1}
-  .wk-cols{grid-template-columns:repeat(7,80px);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--m));padding:0 var(--m);scroll-padding:0 var(--m)}
-  .wd-col{scroll-snap-align:start}
-  .ticket{grid-column:1/-1;padding:32px 24px;margin-top:var(--hc);position:relative;top:auto}
-  .ft-stage{height:170svh}
-  .ft-pin{height:100svh;min-height:560px}
-  .ft-pin .ft-cta{bottom:32px}.ft-cta .t16,.ft-cta .btn{grid-column:1/-1}.ft-cta .btn{margin-top:var(--ht)}
-  .ft-col{margin-bottom:var(--ht)}
-  .ft-col .ft-status{white-space:normal;align-items:baseline}
-  .ft-base{margin-top:var(--ht)}
-  .ft-base>*{margin-bottom:8px}
-  .ft-base .top{justify-self:start}
+  .bk-left{grid-column:1/13}.ticket{grid-column:1/13;margin-top:24px}
+  .ft-cols,.ft-bottom{grid-template-columns:repeat(2,1fr);row-gap:48px}
 }
-@media (prefers-reduced-motion: reduce){
-  .ft-stage{height:auto}.ft-pin{position:relative}
-  .hero{height:auto}.hero-stage{position:relative;height:100vh;min-height:640px}.man::before{display:none}.man .cap{opacity:1}
-  .hero-img,.hero-body,.fd-img,.fd-img img,.rv-list li,[data-rise],.sv-img,.stair>span+span{transform:none!important;clip-path:none!important;opacity:1!important}
+/* ---------- phone ---------- */
+@media (max-width:767px){
+  :root{--m:24px;--g:16px;--ch:64px;--hc:48px;--nav:64px}
+  body{font-size:16px;line-height:24px}
+  .d160{font-size:56px;line-height:56px;letter-spacing:-2px}
+  .d128{font-size:48px;line-height:52px;letter-spacing:-1px}
+  .d96{font-size:40px;line-height:48px;letter-spacing:-1px}
+  .h2{font-size:36px;line-height:44px;letter-spacing:-1px}
+  .t48{font-size:28px;line-height:36px;letter-spacing:0}
+  .t32,.t32l{font-size:24px;line-height:32px}
+  .t24{font-size:20px;line-height:30px}
+  .t20{font-size:16px;line-height:24px}
+  .logo{font-size:24px;letter-spacing:4px}
+  .nav ul,.nav .btn{display:none}
+  .hero-cta{flex-direction:column;align-items:flex-start;gap:16px}
+  .hs .btn{width:100%}
+  .hs-vid{aspect-ratio:4/5!important}
+  .st .tz-cards{grid-template-columns:1fr;row-gap:48px}
+  .st .rz-q .h2{font-size:24px;line-height:32px}
+  .st .tz-card h3{margin-top:16px}.st .tz-card .price{margin-top:16px}
+  .cmp{aspect-ratio:4/3}
+  .cmp .lab{top:16px}.cmp .lab.b{left:16px}.cmp .lab.a{right:16px}
+  .facts{grid-template-columns:1fr 1fr;row-gap:32px;column-gap:16px}
+  .revs{grid-template-columns:1fr;row-gap:16px}
+  .rev{padding:24px;gap:16px}
+  .rev>.t20:last-child{font-size:20px;line-height:30px}
+  .faq-grid{display:block}
+  .faq-img{aspect-ratio:4/3;margin-bottom:48px}
+  .faq button{font-size:20px;line-height:30px;padding:16px 0}
+  .bk-head{text-align:left}.bk-head .t24{margin-left:0}
+  .bk-left,.ticket{padding:24px}
+  .wk-cols{grid-template-columns:repeat(7,minmax(56px,1fr));overflow-x:auto;gap:4px}
+  .steps{grid-template-columns:1fr;row-gap:16px;margin-top:32px}
+  .ft{padding:64px 0 48px}
+  .ft-cols,.ft-bottom{grid-template-columns:1fr;row-gap:32px}
+  .ft-word{margin-top:64px}
+  .ft-bottom{margin-top:48px;row-gap:16px}
 }
-@media (prefers-reduced-motion: reduce) and (max-width:767px){.hero-stage{height:auto;min-height:0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.cmp img{filter:saturate(.62) contrast(1.06) brightness(.96)}
+/* ---- proof: a shade guide that fans open ---- */
+.pf{position:relative;height:300vh;background:var(--ink);color:var(--light)}
+.pf-pin{position:sticky;top:0;height:100vh;min-height:720px;overflow:hidden}
+.pf-pin>.wrap{position:relative;height:100%}
+.pf h2{position:absolute;left:var(--m);top:calc(var(--nav) + 64px);color:var(--mist)}
+.pf-fan{position:absolute;left:50%;bottom:64px;width:0;height:0;--th:min(520px,calc(100vh - var(--nav) - 232px))}
+.pf-tab{position:absolute;left:-72px;bottom:0;width:144px;height:var(--th);padding:24px 16px;display:flex;flex-direction:column;transform-origin:72px calc(var(--th) - 24px);background:var(--c);color:var(--tc,var(--ink))}
+.pf-tab .t16{margin-top:8px}
+.pf-rivet{position:absolute;left:-4px;bottom:20px;width:8px;height:8px;background:var(--ink);transform:rotate(45deg);z-index:9}
+.st .pf{height:auto;padding:var(--ch) 0}
+.st .pf-pin{position:relative;height:auto;min-height:0;overflow:visible}
+.st .pf h2{position:static}
+.st .pf-fan{position:static;width:auto;height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g);margin-top:var(--hc)}
+.st .pf-tab{position:static;width:auto;height:auto;min-height:192px;transform:none!important}
+.st .pf-rivet{display:none}
+/* ---- FAQ: the answer opens with the scroll, the picture opens from the seam ---- */
+.fq{position:relative;height:460vh;background:var(--light)}
+.fq-pin{position:sticky;top:0;height:100vh;min-height:720px;overflow:hidden}
+.fq-pin>.wrap{height:100%;padding-top:calc(var(--nav) + 64px);padding-bottom:64px;align-items:stretch}
+.fq-left{grid-column:1/6;display:flex;flex-direction:column;min-height:0}
+.fq-media{position:relative;flex:1;min-height:0;margin-top:48px;overflow:hidden;background:var(--ink)}
+.fq-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 50%)}
+.fq-media img:first-child{clip-path:none}
+.fq .faq{grid-column:7/13;align-self:start}
+.fq .faq button{padding:16px 0}
+.fq .faq li:first-child button{padding-top:0}
+.fq .faq .ans{padding-bottom:16px}
+.fq-more{margin-top:32px}
+.fq-more .link{display:inline-block;margin-top:16px}
+.st .fq{height:auto;padding:var(--ch) 0}
+.st .fq-pin{position:relative;height:auto;min-height:0;overflow:visible}
+.st .fq-pin>.wrap{height:auto;padding-top:0;padding-bottom:0}
+.st .fq-media{flex:none;aspect-ratio:528/608}
+.st .fq-media img{clip-path:none!important}
+.st .fq-media img+img{display:none}
+.st .fq .faq button{padding:24px 0}
+.st .fq .faq li:first-child button{padding-top:0}
+.st .fq .faq .ans{padding-bottom:24px}
+/* ---- finale: the hands open in vertical shutters ---- */
+.fn{position:relative;height:260vh;background:var(--ink);color:var(--light)}
+.fn-pin{position:sticky;top:0;height:100vh;min-height:720px;overflow:hidden}
+.fn-strips{position:absolute;inset:0;display:flex}
+.fn-s{position:relative;flex:1;overflow:hidden;clip-path:inset(calc(100% * (1 - var(--o,0))) 0 0 0)}
+.fn-s img{position:absolute;top:0;left:calc(-100% * var(--k));width:800%;max-width:none;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(var(--z,1.16));transform-origin:50% 50%}
+.fn-text{position:absolute;left:0;right:0;bottom:64px}
+.fn h2 .w{opacity:calc(.16 + .84 * var(--w,0))}
+.st .fn{height:auto}
+.st .fn-pin{position:relative;height:100vh;min-height:560px}
+.st .fn-s{clip-path:none}
+.st .fn-s img{transform:none}
+.st .fn h2 .w{opacity:1}
+/* ---- footer: the stub tears straight ---- */
+.ft{position:relative;clip-path:polygon(0 var(--ty,0px),100% 0,100% 100%,0 100%);margin-top:-1px}
+.ft-tear{position:absolute;left:0;right:0;top:24px;height:2px;transform-origin:0 0;transform:translateY(var(--ty2,0px)) rotate(var(--ta,0deg))}
+.ft-tear::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(242,243,245,.36) 1px,transparent 1.2px) 0 0/8px 2px repeat-x}
+.ft-tear::after{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:rgba(242,243,245,.6);transform-origin:0 0;transform:scaleX(var(--tr,1))}
+@media (max-width:1279px){ .pf-tab{left:-60px;width:120px;transform-origin:60px calc(var(--th) - 24px)} .fq-left{grid-column:1/6}.fq .faq{grid-column:7/13} .hs-foot .t24{max-width:calc(50% - var(--m) - var(--g) / 2)} .tz-list{gap:8px;margin-top:32px} .tz-list button{font-size:24px!important;line-height:32px!important} .tz-cards{height:200px} .tz-card .price{margin-top:16px} .fq .faq button{padding:12px 0} .fq-more p{display:none} .fq-more .link{margin-top:0} }
+@media (max-width:767px){ .st .pf-fan{grid-template-columns:repeat(2,1fr)} .st .pf-tab{min-height:160px} .st .fq-media{aspect-ratio:4/3;margin-top:48px} .fq-left{grid-column:1/13} .fq .faq{grid-column:1/13;margin-top:48px} .st .fq .faq button{padding:16px 0} .st .fq .faq .ans{padding-bottom:16px} .st .fn-pin{height:auto;aspect-ratio:3/4;min-height:0} .fn-s img{object-position:72% 50%} .fn-text{bottom:48px} }
 </style>
 </head>
-<body>
 
-<!-- 01 hero -->
-<header class="hero" id="top">
- <div class="hero-stage">
-  <div class="hero-img"><img src="images/v3-hero-laugh.webp" width="4200" height="1800" alt="A woman in a white shirt laughing, her smile natural" fetchpriority="high"><canvas id="glass" aria-hidden="true"></canvas></div>
-  <nav class="nav" aria-label="Main">
-    <div class="wrap">
-      <a class="logo" href="#top" aria-label="Ferrand, home">FERRAND</a>
-      <ul class="t16" id="nav-list">
-        <li><a href="#treatments">Treatments</a></li>
-        <li><a href="#case">The case</a></li>
-        <li><a href="#founder">Founder</a></li>
-        <li><a href="#prices">Prices</a></li>
-      </ul>
-      <a class="btn inv" href="#book">Book<span class="long">&nbsp;a consultation</span></a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu"><i></i><i></i></button>
-    </div>
-  </nav>
-  <div class="hero-body">
-    <div class="wrap">
-      <h1 class="t208 stair hero-h"><span>Nobody will</span> <span><em>know</em></span></h1>
-      <p class="hero-lead t16">Aesthetic dentistry by Dr. Claire Ferrand. Veneers, implants, whitening and aligners, made to look like nothing was done.</p>
-      <div class="hero-cta"><a class="btn inv" href="#book">Book a consultation</a></div>
-    </div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ferrand, back to top">FERRAND</a>
+    <ul>
+      <li><a href="#treatments">Treatments</a></li>
+      <li><a href="#case">The case</a></li>
+      <li><a href="#founder">Founder</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <a class="btn" href="#book">Book a consultation</a>
   </div>
-  <p class="hint t14" aria-hidden="true">Scroll</p>
+</nav>
+
+<main id="main">
+<!-- 01 hero: split screen, the film opens to full screen as you scroll -->
+<header class="hs" id="top">
+ <div class="hs-pin">
+  <div class="hs-vid">
+    <video id="hs-video" autoplay muted loop playsinline preload="metadata" poster="images/v6-hero-poster.webp?v=5" aria-label="Film: a porcelain veneer held in a beam of light, then a porcelain shade guide">
+      <source src="images/v6-hero-loop.webm?v=5" type="video/webm">
+      <source src="images/v6-hero-loop.mp4?v=5" type="video/mp4">
+    </video>
+  </div>
+  <div class="hs-h"><div class="wrap">
+    <h1 class="d160 ink">Aesthetic dentistry<br><em>in Paris</em></h1>
+    <p class="d160 wht" aria-hidden="true">Aesthetic dentistry<br><em>in Paris</em></p>
+  </div></div>
+  <div class="hs-foot"><div class="wrap">
+    <p class="t24">By Dr. Claire Ferrand. Veneers, implants, whitening and aligners.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#book">Book a consultation</a>
+      <p class="t16">4.9 <span aria-hidden="true">★</span><span class="skip">stars</span>&nbsp; 312 reviews on Google</p>
+    </div>
+  </div></div>
+  <div class="hs-line"><div class="wrap"><p class="d96">We finish the smile<br><em>you already have.</em></p></div></div>
  </div>
 </header>
 
-<main>
-<!-- 02 manifesto -->
-<section class="man" id="man" aria-label="Our approach">
- <div class="man-stage">
-  <div class="wrap">
-    <h2 class="t160 stair"><span><span class="w">We</span> <span class="w">finish</span> <span class="w">the</span> <span class="w">smile</span></span> <span><span class="w">you</span> <span class="w">already</span> <em class="w">have</em></span></h2>
-  </div>
+<!-- 02 founder: words fill, then her portrait grows to the full screen -->
+<section class="fz" id="founder" aria-label="Dr. Claire Ferrand">
+ <div class="fz-pin">
+  <div class="fz-text"><div class="wrap">
+    <p class="d96" id="fz-text">Dr. Claire Ferrand <span class="ph" aria-hidden="true"></span> plans and fits every case <em>herself.</em></p>
+  </div></div>
+  <div class="fz-img"><img src="images/v6-founder-b.webp" width="2560" height="1440" alt="Dr. Claire Ferrand at the window of her atelier in Paris" loading="lazy" decoding="async"></div>
+  <div class="fz-quote"><div class="wrap">
+    <blockquote class="t48">“The best work I do is the work nobody can point to.”</blockquote>
+    <p class="t20">Prosthodontist, seventeen years in aesthetic dentistry. One chair, one pair of hands, from the first scan to the fitting.</p>
+  </div></div>
  </div>
 </section>
 
-<!-- 03 founder -->
-<section class="ch fd" id="founder" aria-labelledby="fd-h">
-  <div class="wrap">
-    <div class="fd-img" data-scrub><img src="images/v3-claire-v3.webp" width="1024" height="1280" loading="lazy" decoding="async" alt="Dr. Claire Ferrand in her atelier"></div>
-    <blockquote class="t64 fd-q"><p>“The best work I do is the work <em>nobody can point to.</em>”</p></blockquote>
-    <h2 class="t96 fd-name" id="fd-h">Claire <em>Ferrand</em></h2>
-    <div class="fd-cap">
-      <p class="t14 mute">Prosthodontist, founder of the atelier</p>
-      <p class="t16">Seventeen years in aesthetic dentistry. She plans, shades and fits every case herself.</p>
-    </div>
+<!-- 03 treatments: pinned ink chapter -->
+<section class="tz" id="treatments" aria-labelledby="tr-h">
+ <div class="tz-pin"><div class="wrap">
+  <div class="tz-col"><h2 class="h2" id="tr-h">Four treatments, one pair of hands.</h2>
+  <div class="tz-list" role="tablist" aria-label="Treatments">
+    <button type="button" data-i="0" aria-current="true">Veneers</button>
+    <button type="button" data-i="1">Implants</button>
+    <button type="button" data-i="2">Whitening</button>
+    <button type="button" data-i="3">Aligners</button>
   </div>
+  <ul class="tz-cards">
+    <li class="tz-card on"><img src="images/v6-tz-veneers.webp" width="1920" height="1080" alt="A porcelain veneer held in tweezers in a beam of light" loading="lazy" decoding="async"><h3 class="t32">Veneers</h3><p class="t20">Porcelain shells about as thin as a fingernail. Three visits, three weeks.</p><p class="t32l price">from €1,200</p><a class="link" href="#book" data-pick="veneers">Book veneers<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+    <li class="tz-card"><img src="images/v6-tz-implants.webp" width="1920" height="1080" alt="A dental implant with its porcelain crown on graphite stone" loading="lazy" decoding="async"><h3 class="t32">Implants</h3><p class="t20">A root and a crown that match the teeth beside them. Four months.</p><p class="t32l price">from €2,900</p><a class="link" href="#book" data-pick="implants">Book implants<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+    <li class="tz-card"><img src="images/v6-tz-whitening.webp" width="1920" height="1080" alt="A gloved hand fanning a porcelain shade guide" loading="lazy" decoding="async"><h3 class="t32">Whitening</h3><p class="t20">In the chair, one visit, ninety minutes. One shade lighter, never brighter.</p><p class="t32l price">from €450</p><a class="link" href="#book" data-pick="whitening">Book whitening<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+    <li class="tz-card"><img src="images/v6-tz-aligners.webp" width="1920" height="1080" alt="A clear aligner on graphite stone" loading="lazy" decoding="async"><h3 class="t32">Aligners</h3><p class="t20">Clear trays changed every two weeks. Six to twelve months.</p><p class="t32l price">from €3,800</p><a class="link" href="#book" data-pick="aligners">Book aligners<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+  </ul>
+  </div>
+  <div class="tz-media" aria-hidden="true"><img class="on" src="images/v6-tz-veneers.webp" alt="" loading="lazy" style="object-position:62% 50%"><img src="images/v6-tz-implants.webp" alt="" loading="lazy" style="object-position:60% 50%"><img src="images/v6-tz-whitening.webp" alt="" loading="lazy" style="object-position:58% 50%"><img src="images/v6-tz-aligners.webp" alt="" loading="lazy" style="object-position:48% 50%"></div>
+  <div class="tz-names" aria-hidden="true">
+    <p class="d128 on">Veneers</p><p class="d128"><em>Implants</em></p><p class="d128">Whitening</p><p class="d128"><em>Aligners</em></p>
+  </div>
+ </div></div>
 </section>
 
-<!-- 04 services -->
-<section class="ch sv" id="treatments" aria-labelledby="sv-h">
-  <div class="wrap">
-    <h2 class="t96 stair" id="sv-h" data-scrub><span>Four treatments,</span> <span>one pair of <em>hands</em></span></h2>
-    <ul class="sv-list" data-scrub data-rise>
-      <li class="sv-item" data-k="veneers"><button type="button" data-k="veneers" aria-expanded="true" aria-controls="sv-veneers"><span class="t64">Veneers</span></button>
-        <div class="sv-detail" id="sv-veneers"><div><p class="t16">Porcelain shells about as thin as a fingernail, shaped against your face and shaded tooth by tooth. Chips, gaps and stains go, and your smile stays recognisably yours.</p><p class="t16 mute">Three visits over three weeks.</p><a class="tlink t16" href="#book" data-pick="veneers">Ask about veneers</a></div></div></li>
-      <li class="sv-item" data-k="implants"><button type="button" data-k="implants" aria-expanded="false" aria-controls="sv-implants"><span class="t64">Implants</span></button>
-        <div class="sv-detail" id="sv-implants" inert><div><p class="t16">A titanium root and a porcelain crown matched to the teeth beside it, so nobody can tell where the new tooth begins.</p><p class="t16 mute">Two stages over four months.</p><a class="tlink t16" href="#book" data-pick="implants">Ask about implants</a></div></div></li>
-      <li class="sv-item" data-k="whitening"><button type="button" data-k="whitening" aria-expanded="false" aria-controls="sv-whitening"><span class="t64">Whitening</span></button>
-        <div class="sv-detail" id="sv-whitening" inert><div><p class="t16">Two shades lighter in the chair, not five. We stop where your teeth still look like your own, only rested.</p><p class="t16 mute">One visit, 90 minutes.</p><a class="tlink t16" href="#book" data-pick="whitening">Ask about whitening</a></div></div></li>
-      <li class="sv-item" data-k="aligners"><button type="button" data-k="aligners" aria-expanded="false" aria-controls="sv-aligners"><span class="t64">Aligners</span></button>
-        <div class="sv-detail" id="sv-aligners" inert><div><p class="t16">Clear aligners planned on a 3D scan and changed at home every two weeks. They come out for meals and nobody at work notices them.</p><p class="t16 mute">Six to twelve months.</p><a class="tlink t16" href="#book" data-pick="aligners">Ask about aligners</a></div></div></li>
+<!-- 04 case -->
+<section class="cz" id="case" aria-labelledby="cs-h">
+ <div class="cz-pin"><div class="wrap">
+    <h2 class="h2" id="cs-h">Chipped edges, rebuilt in porcelain<br><em>in three weeks.</em></h2>
+    <div class="cmp" id="cmp">
+      <img src="images/r1-before-mouth.webp" width="1100" height="550" alt="Before: a smile with a chipped front tooth" loading="lazy" decoding="async">
+      <img class="after" src="images/r1-after-mouth.webp" width="1100" height="550" alt="After: the same smile with the edge rebuilt in porcelain" loading="lazy" decoding="async">
+      <span class="bar" aria-hidden="true"></span><span class="knob" aria-hidden="true"></span>
+      <span class="lab b" aria-hidden="true">Before</span><span class="lab a" aria-hidden="true">After</span>
+      <input type="range" min="0" max="100" value="85" aria-label="Compare before and after">
+    </div>
+    <ul class="facts" id="facts">
+      <li data-at=".3"><h3 class="t32">Edges</h3><p class="t20">Worn tips rebuilt in porcelain.</p></li>
+      <li data-at=".55"><h3 class="t32">Line</h3><p class="t20">The smile line evened out, edge to edge.</p></li>
+      <li data-at=".8"><h3 class="t32">Shade</h3><p class="t20">One step lighter, never brighter.</p></li>
+      <li data-at=".95"><h3 class="t32">Result</h3><p class="t20">Six veneers, three visits. No one at work noticed.</p></li>
     </ul>
-    <div class="sv-img" data-scrub>
-      <img class="on" data-k="veneers" src="images/v3-veneers-model-v3.webp" width="832" height="1040" loading="lazy" decoding="async" alt="A single porcelain veneer on a fingertip in window light">
-      <img data-k="implants" src="images/v3-implants-light.webp" width="832" height="1040" loading="lazy" decoding="async" alt="A dental implant with its porcelain crown on pale linen">
-      <img data-k="whitening" src="images/v3-whitening-light.webp" width="832" height="1040" loading="lazy" decoding="async" alt="A porcelain shade guide on pale linen">
-      <img data-k="aligners" src="images/v3-aligners-light.webp" width="832" height="1040" loading="lazy" decoding="async" alt="A clear aligner on pale linen">
-    </div>
-  </div>
+ </div></div>
 </section>
 
-<!-- 05 case -->
-<section class="ch cs" id="case" aria-labelledby="cs-h">
-  <div class="wrap">
-    <h2 class="t96 stair" id="cs-h" data-scrub><span>Chipped edges and a gap,</span> <span>closed in <em>three weeks</em></span></h2>
-    <div class="pans" id="pans" data-scrub data-rise>
-      <button class="pan" type="button" aria-pressed="false" aria-label="Show the smile before"><img src="images/v3-case-before.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="The patient's smile before: uneven front edges and a gap between the front teeth"><span class="pill t14">Before</span></button>
-      <button class="pan wide" type="button" aria-pressed="true" aria-label="Show the smile after"><img src="images/v3-case-after.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="The same smile after veneers: even edges, gap closed"><span class="pill t14">After<span class="pl-long">, three weeks later</span></span></button>
-    <div class="cs-side">
-      <ul class="cs-list">
-        <li><h3 class="t32">Edges</h3><p class="t16 mute">worn tips rebuilt in porcelain</p></li>
-        <li><h3 class="t32">Gap</h3><p class="t16 mute">closed between the front teeth</p></li>
-        <li><h3 class="t32">Shade</h3><p class="t16 mute">one step lighter, never brighter</p></li>
-      </ul>
-      <div class="cs-notes">
-        <p class="t16">Six veneers, two visits, no one at work noticed.</p>
-        <p class="t16 mute">Concept project. Patients and results are fictional.</p>
-      </div>
-    </div>
-    </div>
+<!-- 05 reviews: dark chapter, one voice at a time -->
+<section class="rz" id="reviews" aria-labelledby="rv-h">
+ <div class="rz-pin"><div class="wrap">
+  <h2 class="t32l" id="rv-h">Rated 4.9 by 312 patients on Google.</h2>
+  <ul class="rz-list">
+    <li class="rz-q on"><blockquote class="h2">My husband said nothing looks different, I just look like me. That was exactly what I asked for.</blockquote><div class="rz-who"><p class="stars" role="img" aria-label="5 out of 5 stars"></p><p class="t20">Sofia M., aligners</p></div></li>
+    <li class="rz-q"><blockquote class="h2">Six veneers and nobody at work noticed. A colleague only asked if I had been on holiday.</blockquote><div class="rz-who"><p class="stars" role="img" aria-label="5 out of 5 stars"></p><p class="t20">Hélène R., veneers</p></div></li>
+    <li class="rz-q"><blockquote class="h2">One shade lighter, as promised, not a shade more. My sister asked if I had changed my hair.</blockquote><div class="rz-who"><p class="stars" role="img" aria-label="5 out of 5 stars"></p><p class="t20">Camille D., whitening</p></div></li>
+    <li class="rz-q"><blockquote class="h2">She showed me the result on screen before touching anything. I smile in meetings again.</blockquote><div class="rz-who"><p class="stars" role="img" aria-label="5 out of 5 stars"></p><p class="t20">Marc L., implant</p></div></li>
+  </ul>
+  <div class="rz-names" aria-label="Reviews">
+    <button type="button" data-i="0" aria-current="true">Sofia</button><button type="button" data-i="1">Hélène</button><button type="button" data-i="2">Camille</button><button type="button" data-i="3">Marc</button>
   </div>
+ </div></div>
 </section>
 
-<!-- 07 reviews -->
-<section class="dark ch rv" id="reviews" aria-labelledby="rv-h">
-  <div class="wrap">
-    <h2 class="t96 stair" id="rv-h" data-scrub><span>What they heard</span> <span><em>afterwards</em></span></h2>
-    <p class="rv-proof"><span class="t64">4.9</span><span class="t14 mute">Google, 312 reviews</span></p>
-    <ul class="rv-grid" data-scrub data-rise>
-      <li><blockquote class="t32"><q>“You look rested. Were you away?”</q></blockquote><p class="t14 mute">A colleague, to Hélène, 44. Veneers</p></li>
-      <li><blockquote class="t32"><q>“Did you change your hair?”</q></blockquote><p class="t14 mute">Her sister, to Camille, 38. Whitening</p></li>
-      <li><blockquote class="t32"><q>“You smile more in meetings now.”</q></blockquote><p class="t14 mute">A client, to Marc, 57. Implant</p></li>
-      <li><blockquote class="t32"><q>“Nothing’s different. You just look like <em>you.</em>”</q></blockquote><p class="t14 mute">Her husband, to Sofia, 31. Aligners</p></li>
-    </ul>
-  </div>
+<!-- 06b proof: a shade guide fans open -->
+<section class="pf" id="proof" aria-labelledby="pf-h">
+ <div class="pf-pin"><div class="wrap">
+  <h2 class="t32l" id="pf-h">Seventeen years, counted in porcelain.</h2>
+  <ul class="pf-fan">
+    <li class="pf-tab" style="--c:#2A2F3A;--tc:var(--light)"><p class="t48">17</p><p class="t16">years in aesthetic dentistry</p></li>
+    <li class="pf-tab" style="--c:#474C57;--tc:var(--light)"><p class="t48">1,200</p><p class="t16">veneers fitted by hand</p></li>
+    <li class="pf-tab" style="--c:#9AA0AC"><p class="t48">4.9</p><p class="t16">on Google, from 312 reviews</p></li>
+    <li class="pf-tab" style="--c:#C4C8CF"><p class="t48">2</p><p class="t16">visits for a set of veneers</p></li>
+    <li class="pf-tab" style="--c:#E3E5E9"><p class="t48">5</p><p class="t16">years of guarantee on every piece</p></li>
+    <li class="pf-tab" style="--c:#F2F3F5"><p class="t48">1</p><p class="t16">chair, one pair of hands</p></li>
+    <li class="pf-rivet" aria-hidden="true"></li>
+  </ul>
+ </div></div>
 </section>
 
-<!-- 08 prices + FAQ -->
-<section class="ch pr" id="prices" aria-labelledby="pr-h">
-  <div class="wrap">
-    <h2 class="t96 stair" id="pr-h" data-scrub><span>The first visit is a <em>plan,</em></span> <span>not a commitment</span></h2>
-    <div class="card" data-scrub data-rise>
-      <h3 class="t32">Smile consultation</h3>
-      <p class="t16 mute">60 minutes &middot; &euro;150, credited to your treatment</p>
-      <ul class="t16">
-        <li>3D scan of your smile</li>
-        <li>Portrait photos and shade analysis</li>
-        <li>A digital preview of the result</li>
-        <li>A written plan with exact prices</li>
-      </ul>
-      <a class="btn inv" href="#book">Book a consultation</a>
+<!-- 07 FAQ -->
+<section class="fq" id="faq" aria-labelledby="fq-h">
+ <div class="fq-pin"><div class="wrap grid">
+  <div class="fq-left">
+    <h2 class="h2" id="fq-h">Before your first visit</h2>
+    <div class="fq-media" aria-hidden="true">
+      <img src="images/v6-fq-tab.webp" alt="" loading="lazy" decoding="async">
+      <img src="images/v6-fq-model.webp" alt="" loading="lazy" decoding="async">
+      <img src="images/v6-fq-veneer.webp" alt="" loading="lazy" decoding="async">
+      <img src="images/v6-tz-veneers.webp" alt="" loading="lazy" decoding="async">
+      <img src="images/v6-tz-implants.webp" alt="" loading="lazy" decoding="async">
+      <img src="images/v6-founder-a.webp" alt="" loading="lazy" decoding="async">
     </div>
-    <div class="plist" data-scrub data-rise data-lag="96">
-      <ul>
-        <li><h3 class="t32">Veneers</h3><p class="t16 mute">per tooth · 3 visits, 3 weeks · 5-year guarantee</p><span class="price t32"><span class="mute">from </span>€1,200</span></li>
-        <li><h3 class="t32">Implants</h3><p class="t16 mute">with the crown · 4 months · 0% over 10 months</p><span class="price t32"><span class="mute">from </span>€2,900</span></li>
-        <li><h3 class="t32">Whitening</h3><p class="t16 mute">in the chair · 1 visit, 90 minutes</p><span class="price t32"><span class="mute">from </span>€450</span></li>
-        <li><h3 class="t32">Aligners</h3><p class="t16 mute">full treatment · 6–12 months · 0% over 10 months</p><span class="price t32"><span class="mute">from </span>€3,800</span></li>
-      </ul>
-    </div>
-    <h2 class="t96 faq-h stair" data-scrub><span>Before your</span> <span><em>first visit</em></span></h2>
-    <ul class="faq" data-scrub data-rise>
-      <li><button type="button" aria-expanded="true" aria-controls="fa1" id="fq1">Will my teeth look fake?</button><div class="ans t16 mute" id="fa1" role="region" aria-labelledby="fq1"><p>Not if the work is planned around your face. You approve the shape on a mock-up in your own mouth before we make anything, and we choose a shade that suits your skin and eyes.</p></div></li>
-      <li><button type="button" aria-expanded="false" aria-controls="fa2" id="fq2">Does it hurt?</button><div class="ans t16 mute" id="fa2" role="region" aria-labelledby="fq2" hidden><p>Most treatments need only a local anaesthetic, and many need none. Preparation for veneers is minimal, often less than half a millimetre, so any sensitivity afterwards is mild and short.</p></div></li>
-      <li><button type="button" aria-expanded="false" aria-controls="fa3" id="fq3">How long do veneers last?</button><div class="ans t16 mute" id="fa3" role="region" aria-labelledby="fq3" hidden><p>Usually fifteen years or more with normal care. We check and polish them once a year, included for the first two years.</p></div></li>
-      <li><button type="button" aria-expanded="false" aria-controls="fa4" id="fq4">What if a veneer chips?</button><div class="ans t16 mute" id="fa4" role="region" aria-labelledby="fq4" hidden><p>We remake it at no cost within five years. Every piece of porcelain we fit comes with this guarantee in writing, alongside your treatment plan.</p></div></li>
-      <li><button type="button" aria-expanded="false" aria-controls="fa5" id="fq5">Is any of this covered by my mutuelle?</button><div class="ans t16 mute" id="fa5" role="region" aria-labelledby="fq5" hidden><p>Implants and crowns are often partly covered; purely aesthetic work usually is not. You get a detailed quote to send to your mutuelle before you decide.</p></div></li>
-      <li><button type="button" aria-expanded="false" aria-controls="fa6" id="fq6">I don’t live in Paris. How many trips?</button><div class="ans t16 mute" id="fa6" role="region" aria-labelledby="fq6" hidden><p>For veneers, usually two: one for the scan and preview, and one three weeks later for the fitting. We plan everything else remotely.</p></div></li>
-    </ul>
   </div>
+  <div class="faq">
+        <ul>
+          <li><button type="button" aria-expanded="true" aria-controls="fa1" id="fq1">Will my teeth look fake?<i aria-hidden="true">–</i></button><div class="ans t20 mute" id="fa1" role="region" aria-labelledby="fq1"><p>Not if the work is planned around your face. You approve the shape on a mock-up in your own mouth before we make anything, and we choose a shade that suits your skin and eyes.</p></div></li>
+          <li><button type="button" aria-expanded="false" aria-controls="fa2" id="fq2">Does it hurt?<i aria-hidden="true">+</i></button><div class="ans t20 mute" id="fa2" role="region" aria-labelledby="fq2" hidden><p>Most treatments need only a local anaesthetic, and many need none. Preparation for veneers is minimal, often less than half a millimetre, so any sensitivity afterwards is mild and short.</p></div></li>
+          <li><button type="button" aria-expanded="false" aria-controls="fa3" id="fq3">How long do veneers last?<i aria-hidden="true">+</i></button><div class="ans t20 mute" id="fa3" role="region" aria-labelledby="fq3" hidden><p>Usually fifteen years or more with normal care. We check and polish them once a year, included for the first two years.</p></div></li>
+          <li><button type="button" aria-expanded="false" aria-controls="fa4" id="fq4">What if a veneer chips?<i aria-hidden="true">+</i></button><div class="ans t20 mute" id="fa4" role="region" aria-labelledby="fq4" hidden><p>We remake it at no cost within five years. Every piece of porcelain we fit comes with this guarantee in writing, alongside your treatment plan.</p></div></li>
+          <li><button type="button" aria-expanded="false" aria-controls="fa5" id="fq5">Is any of this covered by my mutuelle?<i aria-hidden="true">+</i></button><div class="ans t20 mute" id="fa5" role="region" aria-labelledby="fq5" hidden><p>Implants and crowns are often partly covered; purely aesthetic work usually is not. You get a detailed quote to send to your mutuelle before you decide.</p></div></li>
+          <li><button type="button" aria-expanded="false" aria-controls="fa6" id="fq6">I don’t live in Paris. How many trips?<i aria-hidden="true">+</i></button><div class="ans t20 mute" id="fa6" role="region" aria-labelledby="fq6" hidden><p>For veneers, usually two: one for the scan and preview, and one three weeks later for the fitting. We plan everything else remotely.</p></div></li>
+        </ul>
+    <div class="fq-more"><p class="t20 mute">Not on the list? Dr. Ferrand answers within one working day.</p><a class="link" href="mailto:hello@ferrand.paris">Write to the atelier</a></div>
+  </div>
+ </div></div>
 </section>
 
-<!-- 09 booking -->
-<section class="ch bk" id="book" aria-labelledby="bk-h">
+<!-- 07b finale: the hands open in shutters -->
+<section class="fn" aria-labelledby="fn-h">
+ <div class="fn-pin">
+  <div class="fn-strips" aria-hidden="true"><div class="fn-s" style="--k:0"><img src="images/v6-fn-hands.webp" alt="" loading="lazy" decoding="async"></div><div class="fn-s" style="--k:1"><img src="images/v6-fn-hands.webp" alt="" loading="lazy" decoding="async"></div><div class="fn-s" style="--k:2"><img src="images/v6-fn-hands.webp" alt="" loading="lazy" decoding="async"></div><div class="fn-s" style="--k:3"><img src="images/v6-fn-hands.webp" alt="" loading="lazy" decoding="async"></div><div class="fn-s" style="--k:4"><img src="images/v6-fn-hands.webp" alt="" loading="lazy" decoding="async"></div><div class="fn-s" style="--k:5"><img src="images/v6-fn-hands.webp" alt="" loading="lazy" decoding="async"></div><div class="fn-s" style="--k:6"><img src="images/v6-fn-hands.webp" alt="" loading="lazy" decoding="async"></div><div class="fn-s" style="--k:7"><img src="images/v6-fn-hands.webp" alt="" loading="lazy" decoding="async"></div></div>
+  <div class="wrap fn-text"><h2 class="d128" id="fn-h">Let&rsquo;s finish<br>your smile.</h2></div>
+ </div>
+</section>
+
+<!-- 08 booking (live slots via api.js) -->
+<section class="ch stone bk" id="book" aria-labelledby="bk-h">
   <div class="wrap">
-    <h2 class="t96 stair" id="bk-h" data-scrub><span>Let’s finish</span> <span>your <em>smile</em></span></h2>
-    <div class="bk-left">
-      <p class="t16 bk-lead">A 60-minute consultation with Dr. Claire Ferrand. €150, credited to your treatment. Paris time.</p>
-      <form id="bk-form" novalidate>
-        <div class="wk" role="group" aria-labelledby="wk-range">
-          <div class="wk-head">
-            <p class="t24" id="wk-range" aria-live="polite"></p>
-            <div class="wk-nav">
-              <button type="button" class="wk-btn" id="wk-prev" aria-label="Previous week"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
-              <button type="button" class="wk-btn" id="wk-next" aria-label="Next week"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    <div class="bk-head">
+      <h2 class="d96" id="bk-h" data-rise>Choose <em>your hour</em></h2>
+      <p class="t24">A 60-minute consultation with Dr. Claire Ferrand. €150, credited to your treatment.</p>
+    </div>
+    <div class="bk-row">
+      <div class="bk-left">
+        <form id="bk-form" novalidate>
+          <div class="wk" role="group" aria-labelledby="wk-range">
+            <div class="wk-head">
+              <p class="t24" id="wk-range" aria-live="polite"></p>
+              <div class="wk-nav">
+                <button type="button" class="wk-btn" id="wk-prev" aria-label="Previous week"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+                <button type="button" class="wk-btn" id="wk-next" aria-label="Next week"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+              </div>
             </div>
+            <div class="wk-cols" id="bk-week" role="radiogroup" aria-label="Free times"></div>
+            <p class="t16 state mute" id="bk-state" aria-live="polite" hidden></p>
+            <p class="err" id="err-slot" aria-live="polite"></p>
           </div>
-          <div class="wk-cols" id="bk-week" role="radiogroup" aria-label="Free times"></div>
-          <p class="t14 state mute" id="bk-state" aria-live="polite" hidden></p>
-          <p class="err" id="err-slot" aria-live="polite"></p>
+          <ul class="steps" aria-label="What happens in the hour">
+            <li><h3 class="t20">Scan</h3><p class="t16 mute">3D photos of your smile. Fifteen minutes, no impressions.</p></li>
+            <li><h3 class="t20">Preview</h3><p class="t16 mute">Your new smile on screen before anything is touched.</p></li>
+            <li><h3 class="t20">Quote</h3><p class="t16 mute">A fixed price on paper. The €150 counts towards it.</p></li>
+          </ul>
+        </form>
+        <div class="done" id="bk-done" tabindex="-1" hidden>
+          <h3 class="t32" id="bk-done-title">Requested.</h3>
+          <p class="t20" id="bk-done-text"></p>
+          <p class="code" id="bk-code"></p>
+          <p class="t16 mute">Keep this code to check or change your visit.</p>
+          <div class="row"><button class="link" type="button" id="bk-copy">Copy code</button><a class="link" href="status/">See your booking</a><button class="link" type="button" id="bk-again">Book another time</button></div>
         </div>
-      </form>
-      <div class="done" id="bk-done" tabindex="-1" hidden>
-        <h3 class="t32" id="bk-done-title">Requested.</h3>
-        <p class="t16" id="bk-done-text"></p>
-        <p class="code" id="bk-code"></p>
-        <p class="t14 mute">Keep this code to check or change your visit.</p>
-        <div class="row"><button class="tlink t16" type="button" id="bk-copy">Copy code</button><a class="tlink t16" href="status/">See your booking</a><button class="tlink t16" type="button" id="bk-again">Book another time</button></div>
       </div>
+      <aside class="ticket" id="bk-card" aria-label="Your appointment">
+        <p class="logo">FERRAND</p>
+        <p class="t16 addr mute">12 rue de Miromesnil, Paris 8e</p>
+        <div class="tk-when">
+          <p class="t16 mute">Your consultation</p>
+          <p class="t32l empty" id="tk-when">Choose a time</p>
+        </div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="tk-form">
+          <div class="field"><label class="fl" for="f-what">Reason for visit</label>
+            <select id="f-what" name="what" form="bk-form">
+              <option value="general">Not sure yet</option>
+              <option value="veneers">Veneers</option>
+              <option value="implants">Implants</option>
+              <option value="whitening">Whitening</option>
+              <option value="aligners">Aligners</option>
+            </select>
+          </div>
+          <div class="field"><label class="fl" for="f-name">Name</label><input id="f-name" name="name" form="bk-form" autocomplete="name" aria-describedby="err-name"><p class="err" id="err-name" aria-live="polite"></p></div>
+          <div class="field"><label class="fl" for="f-phone">Phone</label><input id="f-phone" name="phone" form="bk-form" type="tel" autocomplete="tel" aria-describedby="err-phone"><p class="err" id="err-phone" aria-live="polite"></p></div>
+          <div class="field"><label class="fl" for="f-email">Email, for your booking code</label><input id="f-email" name="email" form="bk-form" type="email" autocomplete="email" aria-describedby="err-email"><p class="err" id="err-email" aria-live="polite"></p></div>
+          <input class="hp" name="website" form="bk-form" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="err" id="err-form" aria-live="polite"></p>
+          <button class="btn" type="submit" form="bk-form" id="bk-send">Request this time </button>
+          <p class="t16 tk-foot mute" id="tk-foot">The clinic confirms within two hours. Your details are deleted 30 days after the visit.</p>
+        </div>
+      </aside>
     </div>
-    <aside class="ticket" id="bk-card" aria-label="Your appointment">
-      <p class="logo">FERRAND</p>
-      <p class="t14 addr mute">12 rue de Miromesnil, Paris 8e</p>
-      <div class="tk-when">
-        <p class="t14 mute">Your consultation</p>
-        <p class="t32 empty" id="tk-when">Choose a time</p>
-      </div>
-      <div class="perf" aria-hidden="true"></div>
-      <div class="tk-form">
-        <div class="field sel"><label class="fl" for="f-what">Reason for visit</label>
-          <select id="f-what" name="what" form="bk-form">
-            <option value="general">Not sure yet</option>
-            <option value="veneers">Veneers</option>
-            <option value="implants">Implants</option>
-            <option value="whitening">Whitening</option>
-            <option value="aligners">Aligners</option>
-          </select>
-        </div>
-        <div class="field"><label class="fl" for="f-name">Name</label><input id="f-name" name="name" form="bk-form" autocomplete="name" aria-describedby="err-name"><p class="err" id="err-name" aria-live="polite"></p></div>
-        <div class="field"><label class="fl" for="f-phone">Phone</label><input id="f-phone" name="phone" form="bk-form" type="tel" autocomplete="tel" aria-describedby="err-phone"><p class="err" id="err-phone" aria-live="polite"></p></div>
-        <div class="field"><label class="fl" for="f-email">Email, for your booking code</label><input id="f-email" name="email" form="bk-form" type="email" autocomplete="email" aria-describedby="err-email"><p class="err" id="err-email" aria-live="polite"></p></div>
-        <input class="hp" name="website" form="bk-form" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="err" id="err-form" aria-live="polite"></p>
-        <button class="btn inv" type="submit" form="bk-form" id="bk-send">Request this time</button>
-        <p class="t14 tk-foot mute" id="tk-foot">The clinic confirms within two hours. Your details are deleted 30 days after the visit.</p>
-      </div>
-    </aside>
   </div>
 </section>
 </main>
 
-<!-- 10 footer -->
+<!-- 09 footer -->
 <footer class="ft">
-  <div class="ft-stage" id="ft-stage">
-   <div class="ft-pin">
-    <div class="ft-img" aria-hidden="true"><img src="images/v3-atelier.webp" width="2880" height="1440" alt="" loading="lazy" decoding="async"><canvas id="ft-glass"></canvas></div>
-    <div class="wrap">
-      <h2 class="t160 stair" data-scrub><span>Everyone will</span> <span><em>notice</em></span></h2>
+  <div class="ft-tear" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="ft-cols">
+      <div><h2>Visit</h2><p class="t20">12 rue de Miromesnil<br>75008 Paris<br>Métro Miromesnil, lines 9 and 13</p><a class="link sub" href="https://maps.google.com/?q=12+rue+de+Miromesnil+75008+Paris" rel="noopener">Directions</a></div>
+      <div><h2>Hours</h2><p class="t20">Monday to Friday, 9:00 to 19:30<br>Saturday, 10:00 to 14:00</p><p class="t16 mute sub" id="ft-status"><span>Paris time</span></p></div>
+      <div><h2>Contact</h2><p class="t20"><a href="tel:+33184000000">+33 1 84 00 00 00</a><br><a href="mailto:hello@ferrand.paris">hello@ferrand.paris</a></p><a class="link sub" href="#book">Book a consultation</a></div>
+      <div><h2>Explore</h2><p class="t20"><a href="#treatments">Treatments</a><br><a href="#case">The case</a><br><a href="#founder">Founder</a><br><a href="#treatments">Prices</a></p></div>
     </div>
-    <div class="wrap ft-cta">
-      <p class="t16">A 60-minute consultation with Dr. Claire Ferrand. €150, credited to your treatment.</p>
-      <a class="btn inv" href="#book">Book a consultation</a>
+    <div class="ft-word" aria-hidden="true"><svg viewBox="0 0 1312 200"><text x="0" y="176" font-size="240" textLength="1312" lengthAdjust="spacing"><tspan y="176">F</tspan><tspan y="176">E</tspan><tspan y="176">R</tspan><tspan y="176">R</tspan><tspan y="176">A</tspan><tspan y="176">N</tspan><tspan y="176">D</tspan></text></svg></div>
+    <div class="ft-bottom t16">
+      <p>© 2026 Ferrand Aesthetic Dentistry</p>
+      <p>Concept project. Names, prices and reviews are fictional.</p>
+      <p><a href="privacy/">Privacy</a> · <a href="privacy/#legal">Legal notice</a> · <a href="privacy/#cookies">Cookies</a></p>
+      <p><a href="#top">Back to top ↑</a></p>
     </div>
-   </div>
-  </div>
-  <div class="ft-glass">
-  <div class="wrap ft-cols">
-    <div class="ft-col">
-      <p class="t14 mute">Visit</p>
-      <p class="t16">12 rue de Miromesnil<br>75008 Paris<br>Métro Miromesnil, lines 9 and 13</p>
-      <p class="t16 ft-status" id="ft-status"><i aria-hidden="true"></i><span>The atelier is open Monday to Saturday.</span></p>
-      <a class="tlink t16" href="https://maps.google.com/?q=12+rue+de+Miromesnil+75008+Paris" rel="noopener" target="_blank">Directions</a>
-    </div>
-    <div class="ft-col">
-      <p class="t14 mute">Hours</p>
-      <p class="t16">Monday to Friday, 9:00 to 19:30<br>Saturday, 10:00 to 14:00</p>
-    </div>
-    <div class="ft-col">
-      <p class="t14 mute">Contact</p>
-      <p class="t16"><a href="tel:+33184000000">+33 1 84 00 00 00</a><br><a href="mailto:hello@ferrand.paris">hello@ferrand.paris</a></p>
-    </div>
-    <div class="ft-col">
-      <p class="t14 mute">Explore</p>
-      <p class="t16"><a href="#treatments">Treatments</a> · <a href="#case">The case</a> · <a href="#founder">Founder</a><br><a href="#prices">Prices</a> · <a href="#book">Book a consultation</a></p>
-    </div>
-  </div>
-  <div class="wrap ft-base">
-    <p class="logo">FERRAND</p>
-    <p class="t14 c1 mute">© 2026 Ferrand Aesthetic Dentistry</p>
-    <p class="t14 c2 mute">Concept project. Names, prices and reviews are fictional. <a href="privacy/">Privacy</a></p>
-    <a class="t14 top" href="#top">Back to top ↑</a>
-  </div>
   </div>
 </footer>
 
-<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
 <script>
-/* ---------- reeded glass: hero (WebGL) and manifesto (SVG filters), both driven by the scroll ---------- */
+/* stars */
+document.querySelectorAll('.stars').forEach(function(p){ var s=''; for(var i=0;i<5;i++) s+='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5 3.8 13.8l1-4.6L1.3 6l4.7-.5z" fill="currentColor"/></svg>'; p.innerHTML=s; });
+
+/* ---------- scroll scenes: everything follows the scroll position, nothing runs on a timer ---------- */
 (function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, q = new URLSearchParams(location.search);
-  if(q.has('rec')) document.documentElement.style.scrollBehavior = 'auto'; // the recorder scrolls by script
-  if(window.Lenis && !reduce && !q.has('rec')){ // slow, heavy inertia
-    var lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, anchors: true });
-    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
-  }
-  if(reduce) return;
-  function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function io(x){ return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; } // one slow in-out curve for the whole site
-  var RIB = 22;
-
-  /* --- hero --- */
-  var hero = document.getElementById('top'), cv = document.getElementById('glass');
-  var gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: q.has('rec') });
-  var drawHero = function(){};
-  if(gl){
-    var FS = [
-      'precision mediump float;varying vec2 v;',
-      'uniform sampler2D uS,uF,uM;uniform float uP,uD,uFx;uniform vec2 uSc,uOf,uRes;',
-      'float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
-      'void main(){',
-      ' vec2 uv=vec2(v.x,1.-v.y);',
-      ' vec2 iu=uv*uSc+uOf; float z=1.+.06*(1.-uP); iu=(iu-.5)/z+.5;',
-      ' float rib=' + RIB + '.*uD; float id=floor(gl_FragCoord.x/rib); float cx=(id+.5)*rib/uRes.x;',
-      ' float m=clamp(abs(cx-uFx)*1.25+h(vec2(id,3.1))*.16+(uv.y-.5)*.06,0.,1.);',
-      ' float w=.07; float th=uP*(1.+2.*w)-w;',
-      ' float f=smoothstep(th-w,th+w,m);',
-      ' vec2 n=vec2(texture2D(uM,uv*5.).r,texture2D(uM,uv*5.+.37).r)-.5;',
-      ' vec3 s=texture2D(uS,iu+n*.016*f).rgb;',
-      ' float fx=fract(gl_FragCoord.x/rib);',
-      ' vec2 ro=vec2((fx-.5)*.055,0.);',
-      ' vec3 fr=mix(texture2D(uS,iu+ro+n*.004).rgb,texture2D(uF,iu+ro*.6).rgb,.55);',
-      ' fr*=.94+.10*sin(fx*3.14159);',
-      ' fr-=.07*(1.-smoothstep(0.,.08,fx));',
-      ' fr+=.05*smoothstep(.78,.9,fx)*(1.-smoothstep(.9,1.,fx));',
-      ' fr=mix(fr,vec3(.90,.93,.96),.10);',
-      ' vec3 c=mix(s,fr,f);',
-      ' float e=smoothstep(.1,.5,f)*smoothstep(.9,.5,f); c+=e*.035;',
-      ' c+=(h(uv*uRes)-.5)*(.05*f+.012);',
-      ' gl_FragColor=vec4(c,1.);}'
-    ].join('\n');
-    var sh = function(tp, s){ var o = gl.createShader(tp); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-    var pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}'));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
-    var al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['uS','uF','uM','uP','uD','uFx','uSc','uOf','uRes'].forEach(function(k){ U[k] = gl.getUniformLocation(pr, k); });
-    var tex = function(unit, src, repeat){
-      var tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tx);
-      var wr = repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE;
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wr); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wr);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
-    };
-    var noise = function(){ // tileable value noise for the frost wobble
-      var N = 256, c = document.createElement('canvas'); c.width = c.height = N;
-      var x = c.getContext('2d'), im = x.createImageData(N, N), Rn = [];
-      for(var i = 0; i < 4096; i++) Rn.push(Math.random());
-      function vn(px, py, s){ var gx = px * s, gy = py * s, ix = Math.floor(gx), iy = Math.floor(gy), fx = gx - ix, fy = gy - iy;
-        function r(a, b){ a = ((a % s) + s) % s; b = ((b % s) + s) % s; return Rn[(a * 61 + b * 17) % 4096]; }
-        var u = fx * fx * (3 - 2 * fx), w = fy * fy * (3 - 2 * fy);
-        return (r(ix,iy) * (1-u) + r(ix+1,iy) * u) * (1-w) + (r(ix,iy+1) * (1-u) + r(ix+1,iy+1) * u) * w; }
-      for(var y = 0; y < N; y++) for(var X = 0; X < N; X++){ var g = (vn(X/N,y/N,8) * .6 + vn(X/N,y/N,16) * .4) * 255, k = (y * N + X) * 4; im.data[k] = im.data[k+1] = im.data[k+2] = g; im.data[k+3] = 255; }
-      x.putImageData(im, 0, 0); return c;
-    };
-    var ready = false, IW = 2880, IH = 1800;
-    var size = function(){
-      if(!ready) return;
-      var dpr = Math.min(devicePixelRatio || 1, 1.5), w = cv.clientWidth, hh = cv.clientHeight;
-      cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr); gl.viewport(0, 0, cv.width, cv.height);
-      // cover-fit, then zoom in on her face (FX, FY in the photo) and place it at AX, AY of the panel
-      var ph = innerWidth < 768, ca = w / hh, ia = IW / IH, sx = 1, sy = 1;
-      var Z = ph ? 1.7 : 1.12, FX = .66, FY = .58, AX = .5, AY = ph ? .46 : .5;
-      if(ca > ia) sy = ia / ca; else sx = ca / ia;
-      sx /= Z; sy /= Z;
-      var ox = Math.min(1 - sx, Math.max(0, FX - sx * AX)), oy = Math.min(1 - sy, Math.max(0, FY - sy * AY));
-      gl.uniform2f(U.uSc, sx, sy); gl.uniform2f(U.uOf, ox, oy); gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uD, dpr);
-      gl.uniform1f(U.uFx, Math.min(.8, Math.max(.3, (.66 - ox) / sx))); // her face, in screen space
-    };
-    drawHero = function(){
-      if(!ready) return;
-      var r = hero.getBoundingClientRect(), run = r.height - innerHeight;
-      if(r.bottom < 0) return;
-      var p = io(clamp(-r.top / (run * .85)));
-      hero.style.setProperty('--p', p.toFixed(4));
-      gl.uniform1f(U.uP, p); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    };
-    var load = function(src){ return new Promise(function(res){ var i = new Image(); i.onload = function(){ res(i); }; i.src = src; }); };
-    Promise.all([load('images/v3-hero.webp'), load('images/v3-hero-frost.webp')]).then(function(im){
-      tex(0, im[0]); tex(1, im[1]); tex(2, noise(), true);
-      gl.uniform1i(U.uS, 0); gl.uniform1i(U.uF, 1); gl.uniform1i(U.uM, 2);
-      document.documentElement.classList.add('webgl'); ready = true; size(); drawHero();
-    });
-    addEventListener('resize', function(){ size(); drawHero(); });
-  }
-
-  /* --- manifesto: each word sits behind the flutes and comes out on its own --- */
-  var man = document.getElementById('man'), words = [].slice.call(man.querySelectorAll('.w'));
-  var c = document.createElement('canvas'); c.width = RIB; c.height = 2; // one flute: horizontal shift ramps across the rib
-  var cx = c.getContext('2d'), id = cx.createImageData(RIB, 2);
-  for(var i = 0; i < RIB * 2; i++){ var u = (i % RIB) / (RIB - 1); id.data[i*4] = Math.round(u * 255); id.data[i*4+1] = 128; id.data[i*4+2] = 128; id.data[i*4+3] = 255; }
-  cx.putImageData(id, 0, 0);
-  var url = c.toDataURL(), NS = 'http://www.w3.org/2000/svg';
-  var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.setAttribute('aria-hidden', 'true'); svg.style.position = 'absolute';
-  var fx = words.map(function(w, k){
-    var f = document.createElementNS(NS, 'filter');
-    f.setAttribute('id', 'reed' + k); f.setAttribute('x', '-15%'); f.setAttribute('y', '-10%'); f.setAttribute('width', '130%'); f.setAttribute('height', '120%');
-    f.setAttribute('primitiveUnits', 'userSpaceOnUse'); f.setAttribute('color-interpolation-filters', 'sRGB');
-    f.innerHTML = '<feImage href="' + url + '" x="0" y="0" width="' + RIB + '" height="400" preserveAspectRatio="none" result="rib"/>' +
-      '<feTile in="rib" result="ribs"/>' +
-      '<feGaussianBlur in="SourceGraphic" stdDeviation="0 0" result="soft"/>' +
-      '<feDisplacementMap in="soft" in2="ribs" scale="0" xChannelSelector="R" yChannelSelector="G"/>';
-    svg.appendChild(f);
-    return { el: w, blur: f.querySelector('feGaussianBlur'), disp: f.querySelector('feDisplacementMap'), last: -1, id: 'url(#reed' + k + ')' };
-  });
-  document.body.appendChild(svg);
-  /* --- reviews: one remark at a time comes out from behind the flutes, then goes back for the next --- */
-  var rv = document.getElementById('reviews'), rvN = 0;
-  function reed(id){
-    var f = document.createElementNS(NS, 'filter');
-    f.setAttribute('id', id); f.setAttribute('x', '-15%'); f.setAttribute('y', '-10%'); f.setAttribute('width', '130%'); f.setAttribute('height', '120%');
-    f.setAttribute('primitiveUnits', 'userSpaceOnUse'); f.setAttribute('color-interpolation-filters', 'sRGB');
-    f.innerHTML = '<feImage href="' + url + '" x="0" y="0" width="' + RIB + '" height="400" preserveAspectRatio="none" result="rib"/><feTile in="rib" result="ribs"/>' +
-      '<feGaussianBlur in="SourceGraphic" stdDeviation="0 0" result="soft"/><feDisplacementMap in="soft" in2="ribs" scale="0" xChannelSelector="R" yChannelSelector="G"/>';
-    svg.appendChild(f);
-    return { blur: f.querySelector('feGaussianBlur'), disp: f.querySelector('feDisplacementMap'), last: -1, id: 'url(#' + id + ')' };
-  }
-  var rvItems = [].slice.call(rv.querySelectorAll('.rv-list li')).map(function(li){
-    var qn = li.querySelector('q'), parts = [];
-    [].slice.call(qn.childNodes).forEach(function(nd){
-      if(nd.nodeType === 3){ nd.textContent.split(/(\s+)/).forEach(function(t){ if(!t) return; if(/^\s+$/.test(t)) parts.push(document.createTextNode(t)); else { var sp = document.createElement('span'); sp.className = 'w'; sp.textContent = t; parts.push(sp); } }); }
-      else { var sp = document.createElement('span'); sp.className = 'w'; sp.appendChild(nd.cloneNode(true)); parts.push(sp); }
-    });
-    qn.textContent = ''; parts.forEach(function(p){ qn.appendChild(p); });
-    var ws = [].slice.call(qn.querySelectorAll('.w')).map(function(w){ var o = reed('rreed' + (rvN++)); o.el = w; return o; });
-    return { li: li, ws: ws, cap: li.querySelector('.t14') };
-  });
-  function drawRv(){
-    var r = rv.getBoundingClientRect(), vh = innerHeight;
-    if(r.bottom < 0 || r.top > vh) return;
-    var P = clamp(-r.top / (r.height - vh)), n = rvItems.length;
-    rvItems.forEach(function(it, k){
-      var t = P * n - k, inn = clamp(t / .4), out = k < n - 1 ? clamp((t - .8) / .2) : 0;
-      it.li.style.opacity = (k > 0 && t < 0) ? 0 : 1;
-      it.li.style.visibility = (k > 0 && t < 0) || out >= 1 ? 'hidden' : 'visible';
-      it.cap.style.opacity = (Math.min(1, inn * 1.6) * (1 - out) * .68).toFixed(3);
-      var m = it.ws.length;
-      it.ws.forEach(function(o, j){
-        var a = io(clamp((inn - j / m * .45) / .55)), s = Math.round(Math.max(1 - a, out) * 100) / 100;
-        if(s === o.last) return; o.last = s;
-        if(s === 0){ o.el.style.filter = 'none'; o.el.style.opacity = 1; return; }
-        o.blur.setAttribute('stdDeviation', (s * 5).toFixed(2) + ' ' + (s * 2).toFixed(2));
-        o.disp.setAttribute('scale', (s * 22).toFixed(1));
-        o.el.style.filter = o.id; o.el.style.opacity = (1 - s * (out > 0 ? 1 : .5)).toFixed(3);
-      });
-    });
-  }
-  drawRv();
-  function drawMan(){
-    var r = man.getBoundingClientRect(), vh = innerHeight;
-    if(r.bottom < 0 || r.top > vh) return;
-    /* the words clear while the chapter rises from the lower edge (top at 90% of the screen) to 25% */
-    var P = clamp((vh * .9 - r.top) / (vh * .65));
-    man.style.setProperty('--P', P.toFixed(4));
-    var n = fx.length;
-    fx.forEach(function(o, k){
-      var a = io(clamp((P - k / n * .6) / .34)), s = Math.round((1 - a) * 100) / 100; // 1 = behind the glass
-      if(s === o.last) return; o.last = s;
-      if(s === 0){ o.el.style.filter = 'none'; o.el.style.opacity = 1; return; }
-      o.blur.setAttribute('stdDeviation', (s * 5).toFixed(2) + ' ' + (s * 2).toFixed(2));
-      o.disp.setAttribute('scale', (s * 22).toFixed(1));
-      o.el.style.filter = o.id; o.el.style.opacity = (1 - s * .5).toFixed(3);
-    });
-  }
-
-  /* --- footer: the hero in reverse - the same reeded glass clears, this time onto the atelier --- */
-  var ftS = document.getElementById('ft-stage'), fc = document.getElementById('ft-glass');
-  var fg = fc.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: q.has('rec') });
-  var drawFt = function(){};
-  if(fg){
-    var FFS = [
-      'precision mediump float;varying vec2 v;',
-      'uniform sampler2D uS,uF,uK;uniform float uP,uD;uniform vec2 uSc,uOf,uRes;',
-      'float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
-      'void main(){',
-      ' vec2 uv=vec2(v.x,1.-v.y); vec2 iu=uv*uSc+uOf;',
-      ' float rib=' + RIB + '.*uD; float fx=fract(gl_FragCoord.x/rib); vec2 ro=vec2((fx-.5)*.055,0.);',
-      ' vec3 fr=mix(texture2D(uS,iu+ro).rgb,texture2D(uF,iu+ro*.6).rgb,.6);',
-      ' fr*=.94+.10*sin(fx*3.14159); fr-=.06*(1.-smoothstep(0.,.08,fx)); fr+=.04*smoothstep(.78,.9,fx)*(1.-smoothstep(.9,1.,fx));',
-      ' fr=mix(fr,vec3(.93,.95,.97),.12);',                                                                   // smoked glass
-      ' float z=1.+.05*(1.-uP); vec3 s=texture2D(uS,(iu-.5)/z+.5).rgb;',             // the room settles as the glass clears
-      ' float id=floor(gl_FragCoord.x/rib); float cx=(id+.5)*rib/uRes.x;',
-      ' float m=clamp(abs(cx-.62)*1.25+h(vec2(id,7.))*.16+(uv.y-.5)*.06,0.,1.); float w=.07; float th=uP*(1.+2.*w)-w;',
-      ' float f=smoothstep(th-w,th+w,m);',                                           // the same clearing as the hero: rib by rib
-      ' vec3 c=mix(s,fr,f);',
-      ' c+=.035*smoothstep(.1,.5,f)*smoothstep(.9,.5,f);',
-      ' c+=(h(uv*uRes)-.5)*.03;',
-      ' gl_FragColor=vec4(c,1.);}'
-    ].join('\n');
-    var fsh = function(tp, s){ var o = fg.createShader(tp); fg.shaderSource(o, s); fg.compileShader(o); return o; };
-    var fp = fg.createProgram();
-    fg.attachShader(fp, fsh(fg.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}'));
-    fg.attachShader(fp, fsh(fg.FRAGMENT_SHADER, FFS)); fg.linkProgram(fp); fg.useProgram(fp);
-    fg.bindBuffer(fg.ARRAY_BUFFER, fg.createBuffer()); fg.bufferData(fg.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), fg.STATIC_DRAW);
-    var fa = fg.getAttribLocation(fp, 'a'); fg.enableVertexAttribArray(fa); fg.vertexAttribPointer(fa, 2, fg.FLOAT, false, 0, 0);
-    var FU = {}; ['uS','uF','uK','uP','uD','uSc','uOf','uRes'].forEach(function(k){ FU[k] = fg.getUniformLocation(fp, k); });
-    var ftex = function(unit, src){
-      var tx = fg.createTexture(); fg.activeTexture(fg.TEXTURE0 + unit); fg.bindTexture(fg.TEXTURE_2D, tx);
-      fg.texParameteri(fg.TEXTURE_2D, fg.TEXTURE_WRAP_S, fg.CLAMP_TO_EDGE); fg.texParameteri(fg.TEXTURE_2D, fg.TEXTURE_WRAP_T, fg.CLAMP_TO_EDGE);
-      fg.texParameteri(fg.TEXTURE_2D, fg.TEXTURE_MIN_FILTER, fg.LINEAR); fg.texParameteri(fg.TEXTURE_2D, fg.TEXTURE_MAG_FILTER, fg.LINEAR);
-      fg.texImage2D(fg.TEXTURE_2D, 0, fg.RGBA, fg.RGBA, fg.UNSIGNED_BYTE, src);
-    };
-    var fReady = false, FIW = 2880, FIH = 1440;
-    var fsize = function(){
-      if(!fReady) return;
-      var dpr = Math.min(devicePixelRatio || 1, 1.5), w = fc.clientWidth, hh = fc.clientHeight;
-      fc.width = Math.round(w * dpr); fc.height = Math.round(hh * dpr); fg.viewport(0, 0, fc.width, fc.height);
-      var ca = w / hh, ia = FIW / FIH, sx = 1, sy = 1;
-      if(ca > ia) sy = ia / ca; else sx = ca / ia;
-      fg.uniform2f(FU.uSc, sx, sy); fg.uniform2f(FU.uOf, (1 - sx) * .5, (1 - sy) * .5); fg.uniform2f(FU.uRes, fc.width, fc.height); fg.uniform1f(FU.uD, dpr);
-    };
-    drawFt = function(){
-      if(!fReady) return;
-      var r = ftS.getBoundingClientRect(), vh = innerHeight;
-      if(r.bottom < 0 || r.top > vh) return;
-      var p = io(clamp((vh * .3 - r.top) / ((r.height - vh) * .75 + vh * .3)));
-      fg.uniform1f(FU.uP, p); fg.drawArrays(fg.TRIANGLE_STRIP, 0, 4);
-    };
-    var fload = function(src){ return new Promise(function(res){ var i = new Image(); i.onload = function(){ res(i); }; i.src = src; }); };
-    Promise.all([fload('images/v3-atelier.webp')]).then(function(r){
-      var im = r[0], fz = document.createElement('canvas'); fz.width = 480; fz.height = 240; // frost: a small, blurred copy
-      var zx = fz.getContext('2d'); zx.filter = 'blur(8px)'; zx.drawImage(im, -24, -12, 528, 264);
-      ftex(0, im); ftex(1, fz); fg.uniform1i(FU.uS, 0); fg.uniform1i(FU.uF, 1);
-      fc.parentNode.classList.add('webgl'); fReady = true; fsize(); drawFt();
-    });
-    addEventListener('resize', function(){ fsize(); drawFt(); });
-  }
-
-  var lastY = -1;
-  (function loop(){ if(scrollY !== lastY){ lastY = scrollY; drawHero(); drawMan(); drawRv(); drawFt(); } requestAnimationFrame(loop); })();  window.__setP = function(y){ scrollTo(0, y); return new Promise(function(r){ requestAnimationFrame(function(){ requestAnimationFrame(r); }); }); };
-})();
-</script>
-<script>/* burger; hero: 'know' fades from ink into the pale accent as you scroll, like work nobody can see */
-(function(){var n=document.querySelector('.nav'),b=n.querySelector('.burger');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
-/* glass bar turns to smoked glass over the one dark scene */
-(function(){var n=document.querySelector('.nav'),ds=[].slice.call(document.querySelectorAll('.dark'));function t(){var on=ds.some(function(e){var r=e.getBoundingClientRect();return r.top<=40&&r.bottom>=40;});n.classList.toggle('on-dark',on);}addEventListener('scroll',t,{passive:true});t();})();</script>
-<script src="api.js"></script><script>
-/* ---------- scroll-scrubbed motion: every effect follows the scroll position, nothing runs on a timer ---------- */
-(function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var els = [].slice.call(document.querySelectorAll('[data-scrub]'));
-  var cmp = document.getElementById('cmp'), touched = false;
-  function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function ease(t){ return 1 - Math.pow(1 - t, 3); }
-  function indent(){ // px distance from column 1 to column 4, for the staircase slide
-    var w = document.querySelector('.wrap'), cs = getComputedStyle(w);
-    var inner = w.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), g = parseFloat(cs.columnGap);
-    var v = innerWidth < 768 ? 32 : (inner - 11 * g) / 12 * 3 + 3 * g;
-    document.documentElement.style.setProperty('--ind-px', v + 'px');
-  }
+  var root = document.documentElement;
+  var mqR = matchMedia('(prefers-reduced-motion: reduce)'), mqM = matchMedia('(max-width:767px)');
+  function isStatic(){ return mqR.matches || mqM.matches; }
+  function clamp(v){ return v<0?0:v>1?1:v; }
+  function ease(t){ return t<.5 ? 2*t*t : 1 - Math.pow(-2*t+2,2)/2; }
+  function prog(el){ var r = el.getBoundingClientRect(), span = r.height - innerHeight; return span > 0 ? clamp(-r.top / span) : 0; }
+  // words of the founder line
+  var ft = document.getElementById('fz-text');
+  [].slice.call(ft.childNodes).forEach(function(n){ if(n.nodeType===3){ var f=document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(function(w){ if(!w) return; if(/^\s+$/.test(w)){ f.appendChild(document.createTextNode(w)); } else { var s=document.createElement('span'); s.className='w'; s.textContent=w; f.appendChild(s); } }); n.replaceWith(f); } else if(n.tagName==='EM'){ n.classList.add('w'); } });
+  var words = [].slice.call(ft.querySelectorAll('.w'));
+  var hs = document.querySelector('.hs'), hsPin = hs.querySelector('.hs-pin'), hsH = hs.querySelector('.hs-h .wrap');
+  var fz = document.querySelector('.fz'), fzPin = fz.querySelector('.fz-pin'), ph = fz.querySelector('.ph'), fzImg = fz.querySelector('.fz-img');
+  var tz = document.querySelector('.tz'), tzBtns = [].slice.call(tz.querySelectorAll('.tz-list button')), tzNames = [].slice.call(tz.querySelectorAll('.tz-names p')), tzCards = [].slice.call(tz.querySelectorAll('.tz-card')), tzMedia = [].slice.call(tz.querySelectorAll('.tz-media img')), tzI = -1;
+  var rz = document.querySelector('.rz'), rzQ = [].slice.call(rz.querySelectorAll('.rz-q')), rzB = [].slice.call(rz.querySelectorAll('.rz-names button')), rzI = -1;
+  var rzW = rzQ.map(function(li){ var bq = li.querySelector('blockquote'), t = bq.textContent; bq.textContent = ''; t.split(/(\s+)/).forEach(function(w){ if(!w) return; if(/^\s+$/.test(w)){ bq.appendChild(document.createTextNode(w)); } else { var s = document.createElement('span'); s.className = 'w'; s.textContent = w; bq.appendChild(s); } }); return [].slice.call(bq.querySelectorAll('.w')); });
+  function setR(i){ if(i === rzI) return; rzI = i; rzQ.forEach(function(q,k){ q.classList.toggle('on', k === i); }); rzB.forEach(function(b,k){ b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
+  rzB.forEach(function(b){ b.addEventListener('click', function(){ var i = +b.dataset.i, r = rz.getBoundingClientRect(), span = r.height - innerHeight; scrollTo({ top: scrollY + r.top + span * (i + .7) / 4, behavior: mqR.matches ? 'auto' : 'smooth' }); }); });
+  var tk = document.getElementById('bk-card'), ftSvg = document.querySelector('.ft-word svg'), ftL = [].slice.call(document.querySelectorAll('.ft-word tspan'));
+  var cz = document.querySelector('.cz'), czH = document.getElementById('cs-h');
+  var rise = [].slice.call(document.querySelectorAll('[data-rise]'));
+  var cmp = document.getElementById('cmp'), range = cmp.querySelector('input'), touched = false;
+  var factsEl = document.getElementById('facts'), facts = [].slice.call(factsEl.querySelectorAll('li'));
+  function setX(x){ cmp.style.setProperty('--x', x.toFixed(2)+'%'); var done = 1 - x/100; facts.forEach(function(li){ li.classList.toggle('dim', done < +li.dataset.at - .05); }); }
+  range.addEventListener('input', function(){ touched = true; setX(+this.value); });
+  function setT(i){ if(i===tzI) return; tzI=i; tzBtns.forEach(function(b,k){ b.setAttribute('aria-current', k===i ? 'true':'false'); }); tzNames.forEach(function(p,k){ p.classList.toggle('on', k===i); }); tzMedia.forEach(function(m,k){ m.classList.toggle('on', k===i); }); tzCards.forEach(function(c,k){ c.classList.toggle('on', k===i); c.setAttribute('aria-hidden', k===i ? 'false':'true'); c.querySelector('a').tabIndex = k===i ? 0 : -1; }); }
+  tzBtns.forEach(function(b){ b.addEventListener('click', function(){ var i=+b.dataset.i, r=tz.getBoundingClientRect(), span=r.height-innerHeight; scrollTo({ top: scrollY + r.top + span*(i+.5)/4, behavior: mqR.matches ? 'auto' : 'smooth' }); }); });
+  var pf = document.querySelector('.pf'), pfT = [].slice.call(pf.querySelectorAll('.pf-tab')), pfFan = pf.querySelector('.pf-fan');
+  var fq = document.querySelector('.fq'), fqImg = [].slice.call(fq.querySelectorAll('.fq-media img')), fqB = [].slice.call(fq.querySelectorAll('.faq button')), fqI = -1;
+  function setQ(i){ if(i === fqI) return; fqI = i; fqB.forEach(function(b,k){ var on = k === i; b.setAttribute('aria-expanded', on ? 'true' : 'false'); document.getElementById(b.getAttribute('aria-controls')).hidden = !on; b.querySelector('i').textContent = on ? '–' : '+'; }); }
+  window.__fqGo = function(i){ var r = fq.getBoundingClientRect(), span = r.height - innerHeight; scrollTo({ top: scrollY + r.top + span * (i + .5) / 6, behavior: mqR.matches ? 'auto' : 'smooth' }); };
+  var fn = document.querySelector('.fn'), fnS = [].slice.call(fn.querySelectorAll('.fn-s')), fnH = document.getElementById('fn-h');
+  [].slice.call(fnH.childNodes).forEach(function(n){ if(n.nodeType===3){ var fr=document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(function(w){ if(!w) return; if(/^\s+$/.test(w)){ fr.appendChild(document.createTextNode(w)); } else { var s=document.createElement('span'); s.className='w'; s.textContent=w; fr.appendChild(s); } }); n.replaceWith(fr); } });
+  var fnW = [].slice.call(fnH.querySelectorAll('.w'));
+  var ftEl = document.querySelector('.ft'), ftTear = ftEl.querySelector('.ft-tear');
   function frame(){
-    var vh = innerHeight;
-    for(var i = 0; i < els.length; i++){
-      var el = els[i], r = el.getBoundingClientRect(), mode = el.dataset.scrub, p;
-      if(r.bottom < -vh || r.top > vh * 2) continue;
-      if(mode === 'out') p = clamp(-r.top / r.height);
-      else if(mode === 'through') p = clamp((vh - r.top) / (vh + r.height));
-      else p = ease(clamp((vh - r.top - (+el.dataset.lag || 0)) / (vh * .6)));
-      el.style.setProperty('--p', p.toFixed(4));
-      if(el.dataset.count){ var n = +el.dataset.count * p; el.textContent = (el.dataset.pre || '') + n.toFixed(+el.dataset.dec); }
-      if(el === cmp && !touched){ var x = 80 - p * 60; cmp.style.setProperty('--x', x.toFixed(2) + '%'); cmp.querySelector('input').value = Math.round(x); }
-    }
+    var st = isStatic(); root.classList.toggle('st', st);
+    var vh = innerHeight, vw = innerWidth;
+    if(st){
+      hs.style.cssText=''; fz.style.cssText=''; fzImg.style.cssText=''; cz.style.cssText=''; ['--cl','--ct','--cw','--chh'].forEach(function(v){ cmp.style.removeProperty(v); factsEl.style.removeProperty(v); });
+      words.forEach(function(w){ w.style.removeProperty('--w'); });
+      tzCards.forEach(function(c){ c.removeAttribute('aria-hidden'); c.querySelector('a').tabIndex = 0; });
+      rzW.forEach(function(a){ a.forEach(function(w){ w.style.removeProperty('--w'); }); });
+      pfT.forEach(function(t){ t.style.transform=''; }); pfFan.style.transform='';
+      fqImg.forEach(function(m){ m.style.clipPath=''; }); fqI = -1;
+      fnS.forEach(function(s){ s.style.removeProperty('--o'); s.firstChild.style.removeProperty('--z'); }); fnW.forEach(function(w){ w.style.removeProperty('--w'); });    } else {
+      // hero: video opens from the seam (50%) to the full width, then the line slides in
+      var p = prog(hs), a = ease(clamp(p/.5)), q = ease(clamp((p-.5)/.4));
+      var seam = vw*.5*(1-a);
+      hs.style.setProperty('--l', seam.toFixed(1)+'px');
+      hs.style.setProperty('--s', (seam - hsH.getBoundingClientRect().left - parseFloat(getComputedStyle(hsH).paddingLeft)).toFixed(1)+'px');
+      hs.style.setProperty('--q', q.toFixed(3)); hs.style.setProperty('--a', a.toFixed(3));
+      // founder: words fill (0–.4), portrait grows from its slot to the full screen (.4–.8), quote (.75–1)
+      var f = prog(fz), wp = clamp(f/.4), g = ease(clamp((f-.4)/.4)), c = clamp((f-.72)/.2);
+      words.forEach(function(w,i){ var s=i/words.length, e=(i+1)/words.length; w.style.setProperty('--w', clamp((wp-s)/(e-s)).toFixed(3)); });
+      var pr = ph.getBoundingClientRect(), br = fzPin.getBoundingClientRect();
+      var x0 = pr.left - br.left, y0 = pr.top - br.top;
+      fzImg.style.setProperty('--x', (x0*(1-g)).toFixed(1)+'px');
+      fzImg.style.setProperty('--y', (y0*(1-g)).toFixed(1)+'px');
+      fzImg.style.setProperty('--iw', (pr.width + (br.width - pr.width)*g).toFixed(1)+'px');
+      fzImg.style.setProperty('--ih', (pr.height + (br.height - pr.height)*g).toFixed(1)+'px');
+      fz.style.setProperty('--c', c.toFixed(3)); fz.style.setProperty('--g', g.toFixed(3));
+      // treatments: four equal steps
+      setT(Math.min(3, Math.floor(prog(tz)*4)));
+      // case: the photo grows from 8 columns under the heading to the full stage (0-.3), then the slider sweeps (.34-.86)
+      var cp0 = prog(cz), cg = ease(clamp(cp0 / .3)), W = czH.parentNode.clientWidth - 2 * czH.offsetLeft, gut = parseFloat(getComputedStyle(root).getPropertyValue('--g')), nav = parseFloat(getComputedStyle(root).getPropertyValue('--nav'));
+      var w0 = (W - 11 * gut) / 12 * 8 + 7 * gut, x0 = czH.offsetLeft, y0 = czH.offsetTop + czH.offsetHeight + 48;
+      var h1 = Math.min(W / 2, vh - nav - 128), w1 = h1 * 2, x1 = czH.offsetLeft + (W - w1) / 2, y1 = nav + (vh - nav - h1) / 2;
+      cmp.style.setProperty('--cl', (x0 + (x1 - x0) * cg).toFixed(1) + 'px'); cmp.style.setProperty('--ct', (y0 + (y1 - y0) * cg).toFixed(1) + 'px');
+      cmp.style.setProperty('--cw', (w0 + (w1 - w0) * cg).toFixed(1) + 'px'); cmp.style.setProperty('--chh', ((w0 + (w1 - w0) * cg) / 2).toFixed(1) + 'px');
+      ['--cl','--ct','--cw','--chh'].forEach(function(v){ factsEl.style.setProperty(v, cmp.style.getPropertyValue(v)); });
+      cz.style.setProperty('--g', cg.toFixed(3));
+      if(!touched){ var cx = 85 - ease(clamp((cp0 - .34) / .52)) * 80; range.value = Math.round(cx); setX(cx); }
+      // reviews: four equal steps, the words of each quote fill inside its step
+      var rp = prog(rz) * 4, ri = Math.min(3, Math.floor(rp)), rf = clamp((rp - ri) / .7);
+      setR(ri);
+      rzW[ri].forEach(function(w,i,a){ var s = i / a.length, e = (i + 1) / a.length; w.style.setProperty('--w', clamp((rf - s) / (e - s)).toFixed(3)); });
+      // proof: the guide rises closed (0-.2), then each tab swings out to its place (.2-.9)
+      var pp = prog(pf), pr0 = ease(clamp(pp / .2));
+      pfFan.style.transform = 'translateY(' + ((1 - pr0) * 40).toFixed(1) + 'vh)';
+      pfT.forEach(function(t,i){ var s = ease(clamp((pp - .2 - i * .07) / .35)), ang = (-60 + i * 24) * s; t.style.transform = 'rotate(' + ang.toFixed(2) + 'deg)'; });
+      // faq: six equal steps; the picture of each step opens from the centre seam
+      var qp = prog(fq) * 6, qi = Math.min(5, Math.floor(qp)), qr = ease(clamp((qp - qi) / .4));
+      setQ(qi);
+      fqImg.forEach(function(m,k){ var v = k < qi || k === 0 ? 'none' : k === qi ? 'inset(0 ' + (50 * (1 - qr)).toFixed(2) + '%)' : 'inset(0 50%)'; if(m.style.clipPath !== v) m.style.clipPath = v; });
+      // finale: eight shutters open from the bottom, the photo settles, then the words fill
+      var np = prog(fn), nz = 1.16 - .16 * ease(clamp(np / .7)), nw = clamp((np - .5) / .4);
+      fnS.forEach(function(s,k){ s.style.setProperty('--o', ease(clamp((np - k * .045) / .36)).toFixed(3)); s.firstChild.style.setProperty('--z', nz.toFixed(3)); });
+      fnW.forEach(function(w,i,a){ var s = i / a.length, e = (i + 1) / a.length; w.style.setProperty('--w', clamp((nw - s) / (e - s)).toFixed(3)); });    }
+    // ticket prints in as it enters; the name in the footer rises letter by letter
+    if(!mqR.matches){ var tr = tk.getBoundingClientRect(); tk.style.setProperty('--tp', ease(clamp((vh - tr.top) / (vh * .6))).toFixed(3)); var fr = ftSvg.getBoundingClientRect(), fp = clamp((vh - fr.top) / (fr.height + 64)); ftL.forEach(function(t,i){ var q = ease(clamp(fp * 1.6 - i * .09)); t.setAttribute('y', (176 + (1 - q) * 220).toFixed(1)); }); }
+    else { tk.style.setProperty('--tp', 1); ftL.forEach(function(t){ t.setAttribute('y', 176); }); }
+    // footer: the stub comes in at a slant and levels out as the perforation tears from left to right
+    if(!mqR.matches){ var fr2 = ftEl.getBoundingClientRect(), tq = ease(clamp((vh - fr2.top) / (vh * .7))), ty = (1 - tq) * 72, fw = ftEl.clientWidth || 1; ftEl.style.setProperty('--ty', ty.toFixed(1) + 'px'); ftTear.style.setProperty('--ta', (Math.atan2(-ty, fw) * 180 / Math.PI).toFixed(3) + 'deg'); ftTear.style.setProperty('--ty2', ty.toFixed(1) + 'px'); ftTear.style.setProperty('--tr', tq.toFixed(3)); }
+    else { ftEl.style.setProperty('--ty','0px'); ftTear.style.setProperty('--tr',1); }
+    rise.forEach(function(el){ if(mqR.matches){ el.style.setProperty('--p',1); return; } var r = el.getBoundingClientRect(); if(r.top > vh*1.2 || r.bottom < -vh) return; el.style.setProperty('--p', (1 - Math.pow(1 - clamp((vh - r.top) / (vh*.35)), 3)).toFixed(3)); });
+    if(mqR.matches){ if(!touched){ setX(5); range.value = 5; } facts.forEach(function(li){ li.classList.remove('dim'); }); }
+    else if(!touched && st){ var cr = cmp.getBoundingClientRect(), cp = clamp((vh*.8 - cr.top) / (vh*.8 + cr.height*.4 - vh*.2)); var x = 85 - cp*80; range.value = Math.round(x); setX(x); }
   }
-  indent(); addEventListener('resize', function(){ indent(); frame(); });
-  if(reduce){ els.forEach(function(el){ el.style.setProperty('--p', 1); }); return; }
-  var ticking = false;
-  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; frame(); }); } }, { passive: true });
+  var tick = false;
+  addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(function(){ tick = false; frame(); }); } }, {passive:true});
+  addEventListener('resize', frame);
   frame();
-  // compare slider: dragging or arrow keys take over from the scroll
-  if(cmp) cmp.querySelector('input').addEventListener('input', function(){ touched = true; cmp.style.setProperty('--x', this.value + '%'); });
-})();
-(function(){ // reduced motion still needs the slider to work
-  var cmp = document.getElementById('cmp');
-  if(cmp && matchMedia('(prefers-reduced-motion: reduce)').matches) cmp.querySelector('input').addEventListener('input', function(){ cmp.style.setProperty('--x', this.value + '%'); });
+  // the film pauses for reduced motion; poster stays
+  var v = document.getElementById('hs-video'); if(mqR.matches && v){ v.removeAttribute('autoplay'); v.pause(); }
 })();
 
-/* ---------- services: a row swaps the photo and the text ---------- */
+/* ---------- FAQ: one answer open at a time ---------- */
 (function(){
-  var items = document.querySelectorAll('.sv-item'), imgs = document.querySelectorAll('.sv-img img');
-  function show(k){
-    items.forEach(function(it){ var on = it.dataset.k === k; it.classList.toggle('on', on); it.querySelector('button').setAttribute('aria-expanded', on ? 'true' : 'false'); var d = it.querySelector('.sv-detail'); if(on) d.removeAttribute('inert'); else d.setAttribute('inert', ''); });
-    imgs.forEach(function(i){ i.classList.toggle('on', i.dataset.k === k); });
-  }
-  items.forEach(function(it){ it.querySelector('button').addEventListener('click', function(){ show(it.dataset.k); }); });
-  show('veneers');
-  // "Ask about …" preselects the treatment in the booking form
-  document.querySelectorAll('[data-pick]').forEach(function(a){
-    a.addEventListener('click', function(){ var r = document.querySelector('#bk-form input[name="what"][value="' + a.dataset.pick + '"]'); if(r){ r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } });
-  });
-})();
-
-
-/* ---------- case: hover or tap a panel to open it wide ---------- */
-(function(){
-  var ps = [].slice.call(document.querySelectorAll('.pan'));
-  function open(p){ ps.forEach(function(x){ var on = x === p; x.classList.toggle('wide', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
-  ps.forEach(function(p){ p.addEventListener('click', function(){ open(p); }); p.addEventListener('mouseenter', function(){ if(matchMedia('(hover: hover)').matches) open(p); }); });
-})();
-
-/* ---------- FAQ ---------- */
-document.querySelectorAll('.faq button').forEach(function(b){
-  b.addEventListener('click', function(){
+  var bs = [].slice.call(document.querySelectorAll('.faq button'));
+  bs.forEach(function(b,bi){ b.addEventListener('click', function(){
+    if(!document.documentElement.classList.contains('st') && window.__fqGo){ window.__fqGo(bi); return; }
     var open = b.getAttribute('aria-expanded') === 'true';
-    b.setAttribute('aria-expanded', open ? 'false' : 'true');
-    document.getElementById(b.getAttribute('aria-controls')).hidden = open;
-  });
-});
+    bs.forEach(function(x){ x.setAttribute('aria-expanded','false'); document.getElementById(x.getAttribute('aria-controls')).hidden = true; x.querySelector('i').textContent = '+'; });
+    if(!open){ b.setAttribute('aria-expanded','true'); document.getElementById(b.getAttribute('aria-controls')).hidden = false; b.querySelector('i').textContent = '–'; }
+  }); });
+})();
+
+/* "Book veneers →" preselects the reason in the booking ticket */
+document.querySelectorAll('[data-pick]').forEach(function(a){ a.addEventListener('click', function(){ document.getElementById('f-what').value = a.dataset.pick; }); });
 
 /* ---------- footer: live Paris status ---------- */
 (function(){
   var el = document.getElementById('ft-status');
   try {
-    var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    var parts = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Paris', weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(new Date());
     var get = function(t){ return (parts.filter(function(p){ return p.type === t; })[0] || {}).value; };
-    var wd = get('weekday'), hh = +get('hour'), mm = +get('minute'), now = hh * 60 + mm, time = get('hour') + ':' + get('minute');
-    var open = 0, close = 0;
+    var wd = get('weekday'), now = +get('hour')*60 + +get('minute'), time = get('hour') + ':' + get('minute'), open = 0, close = 0;
     if(['Mon','Tue','Wed','Thu','Fri'].indexOf(wd) > -1){ open = 540; close = 1170; } else if(wd === 'Sat'){ open = 600; close = 840; }
-    var txt;
-    if(open && now >= open && now < close) txt = 'Paris, ' + time + '. The atelier is open until ' + (close === 1170 ? '19:30' : '14:00') + '.';
-    else { txt = 'Paris, ' + time + '. The atelier is closed now; book online any time.'; el.classList.add('closed'); }
-    el.querySelector('span').textContent = txt;
+    el.querySelector('span').textContent = (open && now >= open && now < close) ? 'Open now · Paris, ' + time : 'Closed now · Paris, ' + time + ' · book online any time';
   } catch(e){}
 })();
-
-/* ---------- booking on live slots (api.js → Supabase); the ticket fills in as the answers come ---------- */
+</script>
+<script>
+/* ticket stub: tears along the perforation and flies into the nav button */
+window.__ticketFly = function(code, when){
+  var card = document.getElementById('bk-card'), nb = document.querySelector('.nav .btn');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function land(){ nb.classList.add('booked'); nb.href = 'status/'; nb.innerHTML = '<span class="bk-dot" aria-hidden="true"></span>Your visit · ' + when; }
+  if(reduce || !nb.offsetParent){ land(); return; }
+  var r = card.getBoundingClientRect(), perf = card.querySelector('.perf').getBoundingClientRect();
+  var s = document.createElement('div'); s.className = 'stub'; s.setAttribute('aria-hidden','true');
+  s.innerHTML = '<span class="logo">FERRAND</span><p class="t16" style="color:var(--mist);margin-top:8px">Your consultation</p><p class="t32l" style="margin-top:8px">' + when + '</p><p class="code">' + code + '</p>';
+  s.style.left = r.left + 'px'; s.style.top = r.top + 'px'; s.style.width = r.width + 'px';
+  document.body.appendChild(s);
+  requestAnimationFrame(function(){ s.classList.add('tear');
+    setTimeout(function(){ var b = nb.getBoundingClientRect(), sr = s.getBoundingClientRect();
+      var dx = b.left + b.width / 2 - (sr.left + sr.width / 2), dy = b.top + b.height / 2 - (sr.top + sr.height / 2);
+      s.classList.add('fly'); s.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(6deg) scale(.12)'; s.style.opacity = '0';
+      setTimeout(function(){ s.remove(); land(); }, 900);
+    }, 550);
+  });
+};
+</script>
+<script src="api.js"></script>
+<script>
+/* ---------- booking on live slots (api.js → Supabase), unchanged logic from v3 ---------- */
 (function(){
   var form = document.getElementById('bk-form'), api = window.FerrandAPI;
   if(!form || !api) return;
@@ -1018,37 +881,25 @@ document.querySelectorAll('.faq button').forEach(function(b){
   var weekEl = document.getElementById('bk-week'), rangeEl = document.getElementById('wk-range'), stateEl = document.getElementById('bk-state');
   var prev = document.getElementById('wk-prev'), next = document.getElementById('wk-next');
   var errSlot = document.getElementById('err-slot'), errForm = document.getElementById('err-form'), send = document.getElementById('bk-send');
-  var PHONE = '<a class="tlink" href="tel:+33184000000">+33 1 84 00 00 00</a>';
+  var PHONE = '<a class="link" href="tel:+33184000000">+33 1 84 00 00 00</a>';
   var slots = [], slotAt = {}, byDay = {}, weeks = [], page = 0, chosen = '', loading = null, busy = false, DAYS = 14;
   var WD = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   var fMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'Europe/Paris' });
-
-  function val(n){ var r = form.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ''; }
   function put(el, text, empty){ if(el.textContent === text) return; el.textContent = text; el.classList.toggle('empty', !!empty); }
-  function paint(){
-    var s = chosen;
-    put(tt, s && slotAt[s] ? api.weekday(slotAt[s]) + ' ' + api.dayNum(slotAt[s]) + ' ' + api.dayLong(slotAt[s]).split(' ').pop() + ', ' + api.time(slotAt[s]) : 'Choose a time', !(s && slotAt[s]));
-  }
+  function paint(){ var s = chosen; put(tt, s && slotAt[s] ? api.weekday(slotAt[s]) + ' ' + api.dayNum(slotAt[s]) + ' ' + api.dayLong(slotAt[s]).split(' ').pop() + ', ' + api.time(slotAt[s]) : 'Choose a time', !(s && slotAt[s])); }
   function state(html){ stateEl.innerHTML = html || ''; stateEl.hidden = !html; }
-  // the next two weeks as Mon–Sun pages of day columns, each with its free times (Doctolib's slot grid)
   function buildWeeks(){
     var now = new Date(), lead = WD.indexOf(api.weekday(now)), start = new Date(now.getTime() - lead * 864e5), end = api.dayKey(new Date(now.getTime() + (DAYS - 1) * 864e5)), today = api.dayKey(now);
     weeks = [];
-    for(var w = 0; ; w++){
-      var days = [];
-      for(var i = 0; i < 7; i++){ var d = new Date(start.getTime() + (w * 7 + i) * 864e5), k = api.dayKey(d); days.push({ key: k, at: d, open: k >= today && k <= end }); }
-      weeks.push(days); if(days[6].key >= end) break;
-    }
+    for(var w = 0; ; w++){ var days = []; for(var i = 0; i < 7; i++){ var d = new Date(start.getTime() + (w * 7 + i) * 864e5), k = api.dayKey(d); days.push({ key: k, at: d, open: k >= today && k <= end }); } weeks.push(days); if(days[6].key >= end) break; }
   }
   function renderWeek(){
     var keep = chosen, days = weeks[page], h = '';
     days.forEach(function(x){
       var list = x.open ? (byDay[x.key] || []) : [];
-      h += '<div class="wd-col' + (list.length ? '' : ' off') + '"><p class="wd-h"><span class="t14">' + api.weekday(x.at) + '</span><span class="wd-n">' + api.dayNum(x.at) + '</span></p>';
+      h += '<div class="wd-col' + (list.length ? '' : ' off') + '"><p class="wd-h"><span class="t16">' + api.weekday(x.at) + '</span><span class="wd-n">' + api.dayNum(x.at) + '</span></p>';
       if(!list.length) h += '<span class="wd-none t16" aria-hidden="true">—</span>';
-      list.forEach(function(s){
-        h += '<label class="tm"><input type="radio" name="slot" value="' + s.id + '"' + (String(s.id) === keep ? ' checked' : '') + ' aria-label="' + api.dayLong(s.at) + ', ' + api.time(s.at) + '"><span class="t16">' + api.time(s.at) + '</span></label>';
-      });
+      list.forEach(function(s){ h += '<label class="tm"><input type="radio" name="slot" value="' + s.id + '"' + (String(s.id) === keep ? ' checked' : '') + ' aria-label="' + api.dayLong(s.at) + ', ' + api.time(s.at) + '"><span class="t16">' + api.time(s.at) + '</span></label>'; });
       h += '</div>';
     });
     weekEl.innerHTML = h;
@@ -1057,11 +908,7 @@ document.querySelectorAll('.faq button').forEach(function(b){
     prev.disabled = page === 0; next.disabled = page === weeks.length - 1;
     paint();
   }
-  function render(){
-    buildWeeks();
-    if(!chosen || !slotAt[chosen]){ chosen = ''; page = 0; for(var i = 0; i < weeks.length; i++){ if(weeks[i].some(function(x){ return x.open && byDay[x.key]; })){ page = i; break; } } } // open on the first week with a free time
-    renderWeek();
-  }
+  function render(){ buildWeeks(); if(!chosen || !slotAt[chosen]){ chosen = ''; page = 0; for(var i = 0; i < weeks.length; i++){ if(weeks[i].some(function(x){ return x.open && byDay[x.key]; })){ page = i; break; } } } renderWeek(); }
   prev.addEventListener('click', function(){ if(page > 0){ page--; renderWeek(); } });
   next.addEventListener('click', function(){ if(page < weeks.length - 1){ page++; renderWeek(); } });
   function loadSlots(){
@@ -1074,28 +921,17 @@ document.querySelectorAll('.faq button').forEach(function(b){
       slots.forEach(function(s){ var k = api.dayKey(s.at); (byDay[k] = byDay[k] || []).push(s); });
       if(!slots.length){ weekEl.innerHTML = ''; rangeEl.textContent = ''; state('No free times in the next two weeks. Call us on ' + PHONE + ' and we will find one.'); return; }
       state(''); render();
-    }, function(){
-      state('We could not load free times. <button class="tlink" type="button" id="bk-retry">Try again</button> or call ' + PHONE + '.');
-    }).then(function(){ loading = null; });
+    }, function(){ state('We could not load free times. <button class="link" type="button" id="bk-retry">Try again</button> or call ' + PHONE + '.'); }).then(function(){ loading = null; });
     return loading;
   }
   stateEl.addEventListener('click', function(e){ if(e.target.id === 'bk-retry') loadSlots(); });
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); loadSlots(); } }, { rootMargin: '800px 0px' });
-    io.observe(form);
-  } else loadSlots();
+  if('IntersectionObserver' in window){ var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); loadSlots(); } }, { rootMargin: '800px 0px' }); io.observe(form); } else loadSlots();
   form.addEventListener('focusin', function(){ if(!slots.length) loadSlots(); });
-
-  form.addEventListener('change', function(e){
-    var r = e.target; if(r.type !== 'radio') return; if(r.name === 'slot') chosen = r.value;
-    var er = document.getElementById('err-' + r.name); if(er) er.textContent = ''; errForm.textContent = ''; paint();
-  });
+  form.addEventListener('change', function(e){ var r = e.target; if(r.type !== 'radio') return; if(r.name === 'slot') chosen = r.value; var er = document.getElementById('err-' + r.name); if(er) er.textContent = ''; errForm.textContent = ''; paint(); });
   function setErr(input, msg){ input.setAttribute('aria-invalid', msg ? 'true' : 'false'); document.getElementById(input.getAttribute('aria-describedby')).textContent = msg; }
   function sending(on){ busy = on; send.disabled = on; send.setAttribute('aria-busy', on ? 'true' : 'false'); send.firstChild.textContent = on ? 'Sending… ' : 'Request this time '; }
-
   form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(busy) return;
+    e.preventDefault(); if(busy) return;
     var name = form.elements.name, phone = form.elements.phone, email = form.elements.email, w = form.elements.what.value || 'general', s = chosen, ok = true, first = null;
     errForm.textContent = '';
     errSlot.textContent = s ? '' : 'Please choose a time.'; if(!s){ ok = false; first = first || weekEl.querySelector('input') || stateEl; }
@@ -1114,31 +950,21 @@ document.querySelectorAll('.faq button').forEach(function(b){
         try { sessionStorage.setItem('ferrand-code', r.code); } catch(err){}
         card.classList.add('sent'); foot.textContent = 'Requested · ' + r.code;
         form.hidden = true; done.hidden = false; done.focus();
+        window.__ticketFly(r.code, api.weekday(at) + ' ' + api.dayNum(at) + ', ' + api.time(at));
       }, function(err){
         var c = err.code;
-        if(c === 'slot_taken' || c === 'slot_unavailable'){
-          chosen = '';
-          loadSlots().then(function(){ errSlot.textContent = 'That time was just taken. Please pick another one.'; var f = weekEl.querySelector('input'); if(f) f.focus(); });
-        }
+        if(c === 'slot_taken' || c === 'slot_unavailable'){ chosen = ''; loadSlots().then(function(){ errSlot.textContent = 'That time was just taken. Please pick another one.'; var f = weekEl.querySelector('input'); if(f) f.focus(); }); }
         else if(c === 'invalid_name'){ setErr(name, 'Please enter your name.'); name.focus(); }
         else if(c === 'invalid_phone'){ setErr(phone, 'Please enter a phone number we can call.'); phone.focus(); }
         else if(c === 'invalid_email'){ setErr(email, 'Please enter an email like name@example.com.'); email.focus(); }
-        else if(c === 'too_many_active') errForm.innerHTML = 'You already have two upcoming visits with this email. See them at <a class="tlink" href="status/">your booking</a> or call ' + PHONE + '.';
+        else if(c === 'too_many_active') errForm.innerHTML = 'You already have two upcoming visits with this email. See them at <a class="link" href="status/">your booking</a> or call ' + PHONE + '.';
         else if(c === 'busy') errForm.textContent = 'We are receiving many requests right now. Please try again in a few minutes.';
         else errForm.innerHTML = 'We could not send your request, nothing was booked. Please try again or call ' + PHONE + '.';
-      })
-      .then(function(){ sending(false); });
+      }).then(function(){ sending(false); });
   });
-  document.getElementById('bk-copy').addEventListener('click', function(){
-    var b = this, code = document.getElementById('bk-code').textContent;
-    if(navigator.clipboard) navigator.clipboard.writeText(code).then(function(){ b.textContent = 'Copied'; }, function(){});
-  });
-  document.getElementById('bk-again').addEventListener('click', function(){
-    done.hidden = true; form.hidden = false; card.classList.remove('sent'); foot.textContent = footText;
-    chosen = ''; paint(); loadSlots();
-  });
+  document.getElementById('bk-copy').addEventListener('click', function(){ var b = this, code = document.getElementById('bk-code').textContent; if(navigator.clipboard) navigator.clipboard.writeText(code).then(function(){ b.textContent = 'Copied'; }, function(){}); });
+  document.getElementById('bk-again').addEventListener('click', function(){ done.hidden = true; form.hidden = false; card.classList.remove('sent'); foot.textContent = footText; chosen = ''; paint(); loadSlots(); });
 })();
 </script>
-<script>(function(){var n=document.querySelector('.nav');function t(){n.classList.toggle('top',scrollY<40)}addEventListener('scroll',t,{passive:true});t()})();</script>
 </body>
 </html>
