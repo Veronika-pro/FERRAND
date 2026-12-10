@@ -114,13 +114,14 @@ em{font-style:normal}
 .tz-list button{font-family:var(--serif);font-weight:300;font-size:32px!important;line-height:40px!important;letter-spacing:-1px}
 .tz-list button{background:none;border:0;padding:0;text-align:left;cursor:pointer;font-size:20px;line-height:30px;color:var(--mist);transition:color .3s}
 .tz-list button[aria-current="true"]{color:var(--light)}
-.tz-names{position:absolute;left:var(--m);bottom:64px;height:120px;width:calc(5 * (100% - 2 * var(--m) - 11 * var(--g)) / 12 + 4 * var(--g));z-index:1}
-.tz-names p{position:absolute;left:0;bottom:0;white-space:nowrap;opacity:0;transform:translateY(48px);transition:opacity .5s,transform .5s}
+.tz-names{position:absolute;left:var(--m);top:calc(var(--nav) + 66px);height:120px;width:calc(5 * (100% - 2 * var(--m) - 11 * var(--g)) / 12 + 4 * var(--g));z-index:1}
+.tz-names p{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transform:translateY(48px);transition:opacity .5s,transform .5s}
 .tz-names p.on{opacity:1;transform:none}
+.tz-names p{letter-spacing:-7px}
 .tz-media{position:absolute;left:0;top:var(--nav);bottom:0;width:calc((100% - min(100%,1440px)) / 2 + var(--m) + 5 * (min(100%,1440px) - 2 * var(--m) - 11 * var(--g)) / 12 + 4 * var(--g));overflow:hidden}
 .tz-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:60% 50%;opacity:0;transform:scale(1.12);transition:opacity .6s,transform 1.2s}
 .tz-media img.on{opacity:1;transform:scale(1.04)}
-.tz-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(19,22,29,.6),rgba(19,22,29,0) 40%),linear-gradient(270deg,rgba(19,22,29,1),rgba(19,22,29,0) 24%)}
+
 
 .tz-cards{position:relative;margin-top:auto;height:232px}
 .tz-card{max-width:528px}
@@ -398,7 +399,7 @@ html:not(.st) .cz .facts li.dim{opacity:.24}
 .pf{position:relative;height:300vh;background:var(--ink);color:var(--light)}
 .pf-pin{position:sticky;top:0;height:100vh;min-height:720px;overflow:hidden}
 .pf-pin>.wrap{position:relative;height:100%}
-.pf h2{position:absolute;left:var(--m);top:calc(var(--nav) + 64px);color:var(--mist)}
+.pf h2{position:absolute;left:var(--m);top:calc(var(--nav) + 64px);color:var(--light)}
 .pf-fan{position:absolute;left:50%;bottom:64px;width:0;height:0;--th:min(520px,calc(100vh - var(--nav) - 232px))}
 .pf-tab{position:absolute;left:-72px;bottom:0;width:144px;height:var(--th);padding:24px 16px;display:flex;flex-direction:column;transform-origin:72px calc(var(--th) - 24px);background:var(--c);color:var(--tc,var(--ink))}
 .pf-tab .t16{margin-top:8px}
@@ -450,8 +451,9 @@ html:not(.st) .cz .facts li.dim{opacity:.24}
 .ft-tear{position:absolute;left:0;right:0;top:24px;height:2px;transform-origin:0 0;transform:translateY(var(--ty2,0px)) rotate(var(--ta,0deg))}
 .ft-tear::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(242,243,245,.36) 1px,transparent 1.2px) 0 0/8px 2px repeat-x}
 .ft-tear::after{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:rgba(242,243,245,.6);transform-origin:0 0;transform:scaleX(var(--tr,1))}
-@media (max-width:1279px){ .pf-tab{left:-60px;width:120px;transform-origin:60px calc(var(--th) - 24px)} .fq-left{grid-column:1/6}.fq .faq{grid-column:7/13} .hs-foot .t24{max-width:calc(50% - var(--m) - var(--g) / 2)} .tz-list{gap:8px;margin-top:32px} .tz-list button{font-size:24px!important;line-height:32px!important} .tz-cards{height:200px} .tz-card .price{margin-top:16px} .fq .faq button{padding:12px 0} .fq-more p{display:none} .fq-more .link{margin-top:0} }
+@media (max-width:1279px){ .pf-tab{left:-60px;width:120px;transform-origin:60px calc(var(--th) - 24px)} .fq-left{grid-column:1/6}.fq .faq{grid-column:7/13} .tz-list{gap:8px;margin-top:32px} .tz-list button{font-size:24px!important;line-height:32px!important} .tz-cards{height:200px} .tz-card .price{margin-top:16px} .fq .faq button{padding:12px 0} .fq-more p{display:none} .fq-more .link{margin-top:0;display:block;width:max-content} }
 @media (max-width:767px){ .st .pf-fan{grid-template-columns:repeat(2,1fr)} .st .pf-tab{min-height:160px} .st .fq-media{aspect-ratio:4/3;margin-top:48px} .fq-left{grid-column:1/13} .fq .faq{grid-column:1/13;margin-top:48px} .st .fq .faq button{padding:16px 0} .st .fq .faq .ans{padding-bottom:16px} .st .fn-pin{height:auto;aspect-ratio:3/4;min-height:0} .fn-s img{object-position:72% 50%} .fn-text{bottom:48px} }
+@media (min-width:768px) and (max-width:1279px){ .tz-names p{letter-spacing:-4px} .hs-foot .t24{max-width:calc(50% - var(--m) - var(--g) / 2)} .cz .cmp::after{height:80%} }
 </style>
 </head>
 
@@ -527,7 +529,7 @@ html:not(.st) .cz .facts li.dim{opacity:.24}
     <li class="tz-card"><img src="images/v6-tz-aligners.webp" width="1920" height="1080" alt="A clear aligner on graphite stone" loading="lazy" decoding="async"><h3 class="t32">Aligners</h3><p class="t20">Clear trays changed every two weeks. Six to twelve months.</p><p class="t32l price">from €3,800</p><a class="link" href="#book" data-pick="aligners">Book aligners<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
   </ul>
   </div>
-  <div class="tz-media" aria-hidden="true"><img class="on" src="images/v6-tz-veneers.webp" alt="" loading="lazy" style="object-position:62% 50%"><img src="images/v6-tz-implants.webp" alt="" loading="lazy" style="object-position:60% 50%"><img src="images/v6-tz-whitening.webp" alt="" loading="lazy" style="object-position:58% 50%"><img src="images/v6-tz-aligners.webp" alt="" loading="lazy" style="object-position:48% 50%"></div>
+  <div class="tz-media" aria-hidden="true"><img class="on" src="images/v6-tz-veneers.webp" alt="" loading="lazy" style="object-position:62% 50%"><img src="images/v6-tz-implants.webp" alt="" loading="lazy" style="object-position:60% 50%"><img src="images/v6-tz-whitening.webp" alt="" loading="lazy" style="object-position:30% 50%"><img src="images/v6-tz-aligners.webp" alt="" loading="lazy" style="object-position:48% 50%"></div>
   <div class="tz-names" aria-hidden="true">
     <p class="d128 on">Veneers</p><p class="d128"><em>Implants</em></p><p class="d128">Whitening</p><p class="d128"><em>Aligners</em></p>
   </div>
@@ -573,7 +575,7 @@ html:not(.st) .cz .facts li.dim{opacity:.24}
 <!-- 06b proof: a shade guide fans open -->
 <section class="pf" id="proof" aria-labelledby="pf-h">
  <div class="pf-pin"><div class="wrap">
-  <h2 class="t32l" id="pf-h">Seventeen years, counted in porcelain.</h2>
+  <h2 class="h2" id="pf-h">Seventeen years, counted in porcelain.</h2>
   <ul class="pf-fan">
     <li class="pf-tab" style="--c:#2A2F3A;--tc:var(--light)"><p class="t48">17</p><p class="t16">years in aesthetic dentistry</p></li>
     <li class="pf-tab" style="--c:#474C57;--tc:var(--light)"><p class="t48">1,200</p><p class="t16">veneers fitted by hand</p></li>
