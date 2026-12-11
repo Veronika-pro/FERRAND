@@ -76,7 +76,8 @@ em{font-style:normal}
 .hs-pin{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden;background:var(--light)}
 .hs-vid{position:absolute;inset:var(--nav) 0 0 0;clip-path:inset(0 0 0 var(--l,50%));background:var(--stone)}
 .hs-vid video,.hs-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hs-vid::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(19,22,29,.12)}
+.hs-vid::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(19,22,29,.12) 4%,rgba(19,22,29,.56) 24%,rgba(19,22,29,.56) 56%,rgba(19,22,29,.12) 80%)}
+.hs-h .wht{text-shadow:0 2px 32px rgba(19,22,29,.48)}
 .hs-vid::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(19,22,29,.6),rgba(19,22,29,0) 60%);opacity:var(--q,0)}
 .hs-h{position:absolute;left:0;right:0;top:calc(var(--nav) + (100% - var(--nav)) * .5 - 200px);opacity:calc(1 - var(--q,0) * 2.5);transform:translateY(calc(var(--q,0) * -64px))}
 .hs-h .wrap{position:relative}
@@ -467,7 +468,7 @@ html:not(.st) .cz .facts li.dim{opacity:.24}
 
 .pf-rivet{border-radius:50%;transform:none;background:var(--mist);box-shadow:0 0 0 2px var(--ink)}
 .st .pf-tab{position:relative;left:auto}.pf{background:var(--ink)}
-.pf-pin::before{content:"";position:absolute;inset:0;background:url(images/v7-pf-aligner.webp) 70% 55%/cover no-repeat;mix-blend-mode:lighten;filter:grayscale(1) brightness(.72) contrast(2.3);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 78%,transparent 100%)}
+.pf-pin::before{content:"";position:absolute;inset:0;background:url(images/v7-pf-aligner.webp) 70% 55%/cover no-repeat;mix-blend-mode:lighten;filter:grayscale(1) brightness(.72) contrast(2.3);-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 256px,#000 448px,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,transparent 256px,#000 448px,#000 78%,transparent 100%)}
 
 .pf-pin>.wrap{z-index:1}
 b,strong,h3.t20{font-weight:500}
