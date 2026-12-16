@@ -143,7 +143,7 @@ em{font-style:normal}
 .cmp .lab{position:absolute;top:24px;font-size:16px;line-height:24px;color:var(--ink)}
 .cmp .lab.b{left:32px}.cmp .lab.a{right:32px}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--g);margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);column-gap:32px;margin-top:32px} /* 15.12: inside .cz var(--g) is the scroll progress, so the gutter collapsed to 0 */
 .facts li{transition:opacity .4s}
 .facts li.dim{opacity:.3}
 .facts .t20{margin-top:16px}
@@ -171,12 +171,12 @@ em{font-style:normal}
 
 
 /* ---------- 07 booking ---------- */
-.bk-head{text-align:center}
-.bk-head .t24{margin:24px auto 0;max-width:864px}
+.bk-head{text-align:left}
+.bk-head .t24{margin:24px 0 0;max-width:864px}
 .bk-row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);margin-top:var(--hc);align-items:stretch}
 .bk-left{grid-column:1/9;background:var(--light);padding:48px;display:flex;flex-direction:column}
 #bk-form{display:flex;flex-direction:column;flex:1}
-.wk{flex:1}
+.wk{flex:none}
 .wk-head{display:flex;justify-content:space-between;align-items:center}
 .wk-nav{display:flex;gap:8px}
 .wk-btn{width:32px;height:32px;padding:0;display:grid;place-items:center;background:var(--light);border:1px solid rgba(19,22,29,.12);cursor:pointer}
@@ -291,10 +291,10 @@ em{font-style:normal}
 .cz-pin>.wrap{position:relative;height:100%;padding-top:calc(var(--nav) + 64px)}
 .cz h2{opacity:calc(1 - var(--g,0) * 1.6)}
 html:not(.st) .cz .cmp{position:absolute;margin:0;left:var(--cl);top:var(--ct);width:var(--cw);height:var(--chh);aspect-ratio:auto}
-.cz .cmp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(0deg,rgba(19,22,29,.86),rgba(19,22,29,.4) 45%,rgba(19,22,29,0));opacity:var(--g,0);pointer-events:none}
-html:not(.st) .cz .facts{position:absolute;z-index:2;left:var(--cl);top:calc(var(--ct) + var(--chh));width:var(--cw);transform:translateY(-100%);margin:0;padding:0 32px 32px;color:var(--light);opacity:var(--g,0);pointer-events:none}
-html:not(.st) .cz .facts .t20{color:var(--stone)}
-html:not(.st) .cz .facts li.dim{opacity:.24}
+.cz .cmp::after{display:none} /* 15.12 critic: no gradient over skin */
+html:not(.st) .cz .facts{position:absolute;z-index:2;left:var(--cl);top:calc(var(--ct) + var(--chh) + 32px);width:var(--cw);margin:0;padding:0;color:var(--ink);opacity:var(--g,0);pointer-events:none} /* 15.12 critic: captions under the frame, not on the lip */
+html:not(.st) .cz .facts .t20{color:var(--slate)}
+html:not(.st) .cz .facts li.dim{opacity:.3}
 .st .cz{height:auto;padding:var(--ch) 0}
 .st .cz-pin{position:relative;height:auto;min-height:0;overflow:visible}
 .st .cz-pin>.wrap{height:auto;padding-top:0}
@@ -548,10 +548,10 @@ b,strong,h3.t20{font-weight:500}
     <button type="button" data-i="3">Aligners</button>
   </div>
   <ul class="tz-cards">
-    <li class="tz-card on"><img src="images/v6-tz-veneers.webp" width="1920" height="1080" alt="A porcelain veneer held in tweezers in a beam of light" loading="lazy" decoding="async"><h3 class="t32">Veneers</h3><p class="t20">Porcelain shells about as thin as a fingernail. Three visits, three weeks.</p><p class="t32l price">from €1,200</p><a class="link" href="#book" data-pick="veneers">Book veneers<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
-    <li class="tz-card"><img src="images/v6-tz-implants.webp" width="1920" height="1080" alt="A dental implant with its porcelain crown on graphite stone" loading="lazy" decoding="async"><h3 class="t32">Implants</h3><p class="t20">A root and a crown that match the teeth beside them. Four months.</p><p class="t32l price">from €2,900</p><a class="link" href="#book" data-pick="implants">Book implants<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+    <li class="tz-card on"><img src="images/v6-tz-veneers.webp" width="1920" height="1080" alt="A porcelain veneer held in tweezers in a beam of light" loading="lazy" decoding="async"><h3 class="t32">Veneers</h3><p class="t20">Porcelain shells about as thin as a fingernail. Three visits, three&nbsp;weeks.</p><p class="t32l price">from €1,200</p><a class="link" href="#book" data-pick="veneers">Book veneers<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+    <li class="tz-card"><img src="images/v6-tz-implants.webp" width="1920" height="1080" alt="A dental implant with its porcelain crown on graphite stone" loading="lazy" decoding="async"><h3 class="t32">Implants</h3><p class="t20">A root and a crown that match the teeth beside them. Four&nbsp;months.</p><p class="t32l price">from €2,900</p><a class="link" href="#book" data-pick="implants">Book implants<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
     <li class="tz-card"><img src="images/v6-tz-whitening.webp" width="1920" height="1080" alt="A gloved hand fanning a porcelain shade guide" loading="lazy" decoding="async"><h3 class="t32">Whitening</h3><p class="t20">In the chair, one visit, ninety minutes. One shade lighter, never brighter.</p><p class="t32l price">from €450</p><a class="link" href="#book" data-pick="whitening">Book whitening<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
-    <li class="tz-card"><img src="images/v6-tz-aligners.webp" width="1920" height="1080" alt="A clear aligner on graphite stone" loading="lazy" decoding="async"><h3 class="t32">Aligners</h3><p class="t20">Clear trays changed every two weeks. Six to twelve months.</p><p class="t32l price">from €3,800</p><a class="link" href="#book" data-pick="aligners">Book aligners<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+    <li class="tz-card"><img src="images/v6-tz-aligners.webp" width="1920" height="1080" alt="A clear aligner on graphite stone" loading="lazy" decoding="async"><h3 class="t32">Aligners</h3><p class="t20">Clear trays changed every two weeks. Six to twelve&nbsp;months.</p><p class="t32l price">from €3,800</p><a class="link" href="#book" data-pick="aligners">Book aligners<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
   </ul>
   </div>
   <div class="tz-media" aria-hidden="true"><img class="on" src="images/v6-tz-veneers.webp" alt="" loading="lazy" style="object-position:62% 50%"><img src="images/v6-tz-implants.webp" alt="" loading="lazy" style="object-position:60% 50%"><img src="images/v6-tz-whitening.webp" alt="" loading="lazy" style="object-position:30% 50%"><img src="images/v6-tz-aligners.webp" alt="" loading="lazy" style="object-position:48% 50%"></div>
@@ -672,9 +672,9 @@ b,strong,h3.t20{font-weight:500}
             <p class="err" id="err-slot" aria-live="polite"></p>
           </div>
           <ul class="steps" aria-label="What happens in the hour">
-            <li><h3 class="t20">Scan</h3><p class="t16 mute">3D photos of your smile. Fifteen minutes, no impressions.</p></li>
-            <li><h3 class="t20">Preview</h3><p class="t16 mute">Your new smile on screen before anything is touched.</p></li>
-            <li><h3 class="t20">Quote</h3><p class="t16 mute">A fixed price on paper. The €150 counts towards it.</p></li>
+            <li><h3 class="t32">Scan</h3><p class="t16 mute">3D photos of your smile. Fifteen minutes, no impressions.</p></li>
+            <li><h3 class="t32">Preview</h3><p class="t16 mute">Your new smile on screen before anything is touched.</p></li>
+            <li><h3 class="t32">Quote</h3><p class="t16 mute">A fixed price on paper. The €150 counts towards it.</p></li>
           </ul>
         </form>
         <div class="done" id="bk-done" tabindex="-1" hidden>
@@ -732,7 +732,7 @@ b,strong,h3.t20{font-weight:500}
       <p>© 2026 Ferrand Aesthetic Dentistry</p>
       <p>Concept project. Names, prices and reviews are fictional.</p>
       <p><a href="privacy/">Privacy</a> · <a href="privacy/#legal">Legal notice</a> · <a href="privacy/#cookies">Cookies</a></p>
-      <p><a href="#top">Back to top ↑</a></p>
+      <p><a href="#top">Back to top</a></p>
     </div>
   </div>
 </footer>
@@ -809,7 +809,7 @@ document.querySelectorAll('.stars').forEach(function(p){ var s=''; for(var i=0;i
       // case: the photo grows from 8 columns under the heading to the full stage (0-.3), then the slider sweeps (.34-.86)
       var cp0 = prog(cz), cg = ease(clamp(cp0 / .3)), W = czH.parentNode.clientWidth - 2 * czH.offsetLeft, gut = parseFloat(getComputedStyle(root).getPropertyValue('--g')), nav = parseFloat(getComputedStyle(root).getPropertyValue('--nav'));
       var w0 = (W - 11 * gut) / 12 * 8 + 7 * gut, x0 = czH.offsetLeft, y0 = czH.offsetTop + czH.offsetHeight + 48;
-      var h1 = Math.min(W / 2, vh - nav - 128), w1 = h1 * 2, x1 = czH.offsetLeft + (W - w1) / 2, y1 = nav + (vh - nav - h1) / 2;
+      var fh = factsEl.offsetHeight || 120, h1 = Math.min(W / 2, vh - nav - 128 - fh - 32), w1 = h1 * 2, x1 = czH.offsetLeft + (W - w1) / 2, y1 = nav + (vh - nav - h1 - 32 - fh) / 2;
       cmp.style.setProperty('--cl', (x0 + (x1 - x0) * cg).toFixed(1) + 'px'); cmp.style.setProperty('--ct', (y0 + (y1 - y0) * cg).toFixed(1) + 'px');
       cmp.style.setProperty('--cw', (w0 + (w1 - w0) * cg).toFixed(1) + 'px'); cmp.style.setProperty('--chh', ((w0 + (w1 - w0) * cg) / 2).toFixed(1) + 'px');
       ['--cl','--ct','--cw','--chh'].forEach(function(v){ factsEl.style.setProperty(v, cmp.style.getPropertyValue(v)); });
